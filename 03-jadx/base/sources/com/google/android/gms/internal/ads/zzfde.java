@@ -1,0 +1,21 @@
+package com.google.android.gms.internal.ads;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@25.0.0 */
+/* JADX INFO: loaded from: classes7.dex */
+public final class zzfde implements zzilu {
+    private final zzimd zza;
+
+    private zzfde(zzimd zzimdVar, zzimd zzimdVar2, zzimd zzimdVar3) {
+        this.zza = zzimdVar3;
+    }
+
+    public static zzfde zzc(zzimd zzimdVar, zzimd zzimdVar2, zzimd zzimdVar3) {
+        return new zzfde(zzimdVar, zzimdVar2, zzimdVar3);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzimj, com.google.android.gms.internal.ads.zzimi
+    /* JADX INFO: renamed from: zza, reason: merged with bridge method [inline-methods] */
+    public final zzfdc zzb() {
+        return new zzfdc(zzcql.zza(), zzfnf.zzc(), ((zzcmx) this.zza).zza());
+    }
+}

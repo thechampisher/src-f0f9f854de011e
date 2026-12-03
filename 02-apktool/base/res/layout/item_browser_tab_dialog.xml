@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/item_tab_root" android:background="@drawable/bg_osd_btn_glass" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:paddingStart="12.0dp" android:paddingEnd="10.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/iv_dialog_tab_icon" android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_nav_web" app:tint="?appAccentColor" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp" android:layout_marginEnd="8.0dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?appTextColor" android:ellipsize="end" android:id="@id/tv_dialog_tab_title" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" android:layout_weight="1.0" />
+            <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#00e5ff" android:id="@id/tv_dialog_tab_active_badge" android:background="@drawable/bg_badge_watched" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_browser_tab_active_badge" android:paddingStart="6.0dp" android:paddingEnd="6.0dp" android:layout_marginStart="6.0dp" android:backgroundTint="#2e00e5ff" />
+        </LinearLayout>
+        <TextView android:textSize="11.0sp" android:textColor="?appTextHintColor" android:ellipsize="end" android:id="@id/tv_dialog_tab_url" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="1" android:singleLine="true" />
+    </LinearLayout>
+    <ImageButton android:id="@id/btn_dialog_tab_close" android:background="@drawable/bg_top_icon_btn" android:padding="7.0dp" android:focusable="true" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_close" android:scaleType="fitCenter" android:contentDescription="@string/ui_browser_close_tab" app:tint="?appTextHintColor" />
+</LinearLayout>

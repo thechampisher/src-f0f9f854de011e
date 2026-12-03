@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<splits>
+    <module name="">
+        <language>
+            <entry
+                key="az"
+                split="config.az"/>
+            <entry
+                key="bg"
+                split="config.bg"/>
+            <entry
+                key="de"
+                split="config.de"/>
+            <entry
+                key="el"
+                split="config.el"/>
+            <entry
+                key="en"
+                split="config.en"/>
+            <entry
+                key="es"
+                split="config.es"/>
+            <entry
+                key="fr"
+                split="config.fr"/>
+            <entry
+                key="it"
+                split="config.it"/>
+            <entry
+                key="ja"
+                split="config.ja"/>
+            <entry
+                key="ka"
+                split="config.ka"/>
+            <entry
+                key="nl"
+                split="config.nl"/>
+            <entry
+                key="pt"
+                split="config.pt"/>
+            <entry
+                key="ro"
+                split="config.ro"/>
+            <entry
+                key="ru"
+                split="config.ru"/>
+            <entry
+                key="sv"
+                split="config.sv"/>
+            <entry
+                key="tr"
+                split="config.tr"/>
+        </language>
+    </module>
+</splits>

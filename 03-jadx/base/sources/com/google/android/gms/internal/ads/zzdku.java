@@ -1,0 +1,17 @@
+package com.google.android.gms.internal.ads;
+
+import com.google.android.gms.ads.VideoController;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@25.0.0 */
+/* JADX INFO: loaded from: classes7.dex */
+final /* synthetic */ class zzdku implements zzdht {
+    static final /* synthetic */ zzdku zza = new zzdku();
+
+    private /* synthetic */ zzdku() {
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzdht
+    public final /* synthetic */ void zza(Object obj) {
+        ((VideoController.VideoLifecycleCallbacks) obj).onVideoEnd();
+    }
+}

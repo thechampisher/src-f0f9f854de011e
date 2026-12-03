@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+  <style type="text/css">
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        #youTubePlayerDOM, iframe {
+            width: 100% !important;
+            height: 100% !important;
+            border: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+        }
+    </style>
+
+  <head>
+    <script type="text/javascript">
+      // 1. Android TV / Mi Box 4 (dpr=2.0) için 1080p Full HD Viewport Sabitleme:
+      // initial-scale = 1/dpr ile CSS viewport'u daima 1920x1080 gerçek piksele kilitliyoruz.
+      (function() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = Math.round(window.screen.width * dpr);
+        var h = Math.round(window.screen.height * dpr);
+        if (w < 1280 || h < 720) {
+          w = 1920;
+          h = 1080;
+        }
+        var scale = (1.0 / dpr).toFixed(4);
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=' + w + ', height=' + h + ', initial-scale=' + scale + ', maximum-scale=' + scale + ', user-scalable=no';
+        document.head.appendChild(meta);
+      })();
+
+      // 2. PostMessage Hedef Origin Uyumsuzluğu Düzeltmesi:
+      var _origPostMessage = Window.prototype.postMessage;
+      Window.prototype.postMessage = function(msg, targetOrigin, transfer) {
+        if (targetOrigin === 'https://www.youtube.com') {
+          targetOrigin = '*';
+        }
+        if (arguments.length >= 3) {
+          return _origPostMessage.call(this, msg, targetOrigin, transfer);
+        } else {
+          return _origPostMessage.call(this, msg, targetOrigin);
+        }
+      };
+    </script>
+    <script defer src="https://www.youtube.com/iframe_api"></script>
+  </head>
+
+  <body>
+    <div id="youTubePlayerDOM"></div>
+  </body>
+
+  <script type="text/javascript">
+    var UNSTARTED = "UNSTARTED";
+    var ENDED = "ENDED";
+    var PLAYING = "PLAYING";
+    var PAUSED = "PAUSED";
+    var BUFFERING = "BUFFERING";
+    var CUED = "CUED";
+
+    var YouTubePlayerBridge = window.YouTubePlayerBridge;
+    var YouTubePlayerCallbacks = window.YouTubePlayerCallbacks;
+    var player;
+
+    var timerId;
+    window.__currentVideoId = null;
+    window.__targetQuality = 'hd1080';
+
+    function onYouTubeIframeAPIReady() {
+      YouTubePlayerBridge.sendYouTubeIFrameAPIReady();
+
+      var injectedVars = <<injectedPlayerVars>>;
+      var youtubePlayerConfig = {
+        height: '100%',
+        width: '100%',
+        events: {
+          onReady: function(event) {
+            YouTubePlayerBridge.sendReady();
+          },
+          onStateChange: function(event) { sendPlayerStateChange(event.data) },
+          onPlaybackQualityChange: function(event) { YouTubePlayerBridge.sendPlaybackQualityChange(event.data) },
+          onPlaybackRateChange: function(event) { YouTubePlayerBridge.sendPlaybackRateChange(event.data) },
+          onError: function(error) { YouTubePlayerBridge.sendError(error.data) },
+          onApiChange: function(event) { YouTubePlayerBridge.sendApiChange() }
+        },
+        playerVars: injectedVars
+      };
+
+      if (<<injectedVideoId>>) {
+        youtubePlayerConfig.videoId = <<injectedVideoId>>;
+        window.__currentVideoId = <<injectedVideoId>>;
+      }
+
+      player = new YT.Player('youTubePlayerDOM', youtubePlayerConfig);
+    }
+
+    function sendPlayerStateChange(playerState) {
+      clearTimeout(timerId);
+
+      switch (playerState) {
+        case YT.PlayerState.UNSTARTED:
+          sendStateChange(UNSTARTED);
+          sendVideoIdFromPlaylistIfAvailable(player);
+          return;
+
+        case YT.PlayerState.ENDED:
+          sendStateChange(ENDED);
+          return;
+
+        case YT.PlayerState.PLAYING:
+          sendStateChange(PLAYING);
+
+          startSendCurrentTimeInterval();
+          sendVideoData(player);
+          return;
+
+        case YT.PlayerState.PAUSED:
+          sendStateChange(PAUSED);
+          return;
+
+        case YT.PlayerState.BUFFERING:
+          sendStateChange(BUFFERING);
+          return;
+
+        case YT.PlayerState.CUED:
+          sendStateChange(CUED);
+          return;
+      }
+
+      function sendVideoData(player) {
+        var videoDuration = player.getDuration();
+        YouTubePlayerBridge.sendVideoDuration(videoDuration);
+      }
+
+      function sendVideoIdFromPlaylistIfAvailable(player) {
+        var playlist = player.getPlaylist();
+        if ( typeof playlist !== 'undefined' && Array.isArray(playlist) && playlist.length > 0 ) {
+          var index = player.getPlaylistIndex();
+          var videoId = playlist[index];
+          window.__currentVideoId = videoId;
+          YouTubePlayerBridge.sendVideoId(videoId);
+        }
+      }
+
+      function sendStateChange(newState) {
+        YouTubePlayerBridge.sendStateChange(newState)
+      }
+
+      function startSendCurrentTimeInterval() {
+        timerId = setInterval(function() {
+          YouTubePlayerBridge.sendVideoCurrentTime( player.getCurrentTime() )
+          YouTubePlayerBridge.sendVideoLoadedFraction( player.getVideoLoadedFraction() )
+        }, 100 );
+      }
+    }
+
+    // JAVA to WEB functions
+
+    function seekTo(startSeconds) {
+      player.seekTo(startSeconds, true);
+    }
+
+    function pauseVideo() {
+      player.pauseVideo();
+    }
+
+    function playVideo() {
+      player.playVideo();
+    }
+
+    function loadVideo(videoId, startSeconds) {
+      window.__currentVideoId = videoId;
+      player.loadVideoById(videoId, startSeconds || 0);
+      YouTubePlayerBridge.sendVideoId(videoId);
+    }
+
+    function cueVideo(videoId, startSeconds) {
+      window.__currentVideoId = videoId;
+      player.cueVideoById(videoId, startSeconds || 0);
+      YouTubePlayerBridge.sendVideoId(videoId);
+    }
+
+    function mute() {
+      player.mute();
+    }
+
+    function unMute() {
+      player.unMute();
+    }
+
+    function setVolume(volumePercent) {
+      player.setVolume(volumePercent);
+    }
+
+    function setPlaybackRate(playbackRate) {
+      player.setPlaybackRate(playbackRate);
+    }
+
+    function nextVideo() {
+      player.nextVideo();
+    }
+
+    function previousVideo() {
+      player.previousVideo();
+    }
+
+    function playVideoAt(index) {
+      player.playVideoAt(index);
+    }
+
+    function setLoop(loop) {
+      player.setLoop(loop);
+    }
+
+    function setShuffle(shuffle) {
+      player.setShuffle(shuffle);
+    }
+
+    function getMuteValue(requestId) {
+      var isMuted = player.isMuted();
+      YouTubePlayerCallbacks.sendBooleanValue(requestId, isMuted);
+    }
+
+    /**
+     * İkincil IFrame modu için temiz tam ekran kalite yardımcısı (ölçekleme/küçültme yapmaz).
+     */
+    function setQuality(quality, forceReload) {
+      try {
+        var q = (quality || 'auto').toLowerCase();
+        window.__targetQuality = q;
+        if (!player) return 'no_player';
+        if (typeof player.setPlaybackQuality === 'function') {
+          player.setPlaybackQuality(q === 'auto' ? 'default' : q);
+        }
+        return 'iframe_' + q;
+      } catch(e) {
+        return 'err_' + e.message;
+      }
+    }
+
+  </script>
+</html>

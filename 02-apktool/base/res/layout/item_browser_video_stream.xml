@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_osd_chip_selector" android:padding="12.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#00e5ff" android:id="@id/tv_stream_format_badge" android:background="@drawable/bg_badge_capsule" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="8.0dp" android:paddingEnd="8.0dp" />
+        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#00e676" android:id="@id/tv_stream_recommended_badge" android:background="@drawable/bg_badge_capsule" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_browser_video_recommended" android:paddingStart="8.0dp" android:paddingEnd="8.0dp" android:layout_marginStart="6.0dp" />
+        <View android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#00e5ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_browser_video_play_action" />
+    </LinearLayout>
+    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ffffff" android:ellipsize="end" android:id="@id/tv_stream_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:maxLines="1" />
+    <TextView android:textSize="11.0sp" android:textColor="#8e8ea0" android:ellipsize="middle" android:id="@id/tv_stream_url_snippet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="1" />
+</LinearLayout>

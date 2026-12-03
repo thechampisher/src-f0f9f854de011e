@@ -1,0 +1,4 @@
+/data/data/com.termux/files/home/src-f0f9f854de011e/01-apks-extracted/base.apk
+/data/data/com.termux/files/home/src-f0f9f854de011e/01-apks-extracted/split_config.arm64_v8a.apk
+/data/data/com.termux/files/home/src-f0f9f854de011e/01-apks-extracted/split_config.tr.apk
+/data/data/com.termux/files/home/src-f0f9f854de011e/01-apks-extracted/split_config.xxhdpi.apk

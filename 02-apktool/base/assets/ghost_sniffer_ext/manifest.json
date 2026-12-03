@@ -1,0 +1,36 @@
+{
+  "manifest_version": 2,
+  "name": "Gunes Ghost Media Sniffer",
+  "version": "3.3.1",
+  "description": "Isolated engine-level media stream & subtitle sniffer for Gunes TV",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ghost-sniffer@gunestv.internal"
+    }
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "geckoViewAddons",
+    "nativeMessaging",
+    "<all_urls>",
+    "cookies"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["tv_nav.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["media_dom.js"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ]
+}

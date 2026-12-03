@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Güneş TV Web Gezgini</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg-base: #0B0E14;
+            --card-bg: rgba(22, 28, 40, 0.85);
+            --card-border: rgba(0, 229, 255, 0.18);
+            --card-hover: rgba(30, 40, 60, 0.95);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --cyan-accent: #00E5FF;
+            --cyan-glow: rgba(0, 229, 255, 0.35);
+            --gold-accent: #FFD700;
+            --gold-glow: rgba(255, 215, 0, 0.3);
+            --purple-accent: #A855F7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, #151C2C 0%, #0B0E14 70%);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;
+            padding: 24px 28px 48px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* ── HERO BAŞLIK ── */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(22, 28, 40, 0.94);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 20px 28px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 2px solid var(--cyan-accent);
+            box-shadow: 0 0 20px var(--cyan-glow);
+            background: #11141e;
+        }
+
+        .hero-text h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #FFFFFF, var(--cyan-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid var(--cyan-accent);
+            color: var(--cyan-accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── ARAMA & ADRES BİLGİLENDİRME KARTI ── */
+        .search-card {
+            background: linear-gradient(135deg, rgba(22, 32, 50, 0.9) 0%, rgba(15, 22, 35, 0.95) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 18px;
+            padding: 22px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 6px 24px rgba(0, 229, 255, 0.08);
+        }
+
+        .search-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .search-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .search-title span.icon {
+            font-size: 1.4rem;
+        }
+
+        .search-desc {
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .search-desc b {
+            color: var(--cyan-accent);
+        }
+
+        .search-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #00E5FF, #00B0FF);
+            color: #07111E;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 10px 22px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+            text-decoration: none;
+        }
+
+        :focus, :focus-visible, .__gunes_focused__ {
+            outline: 3px solid #FF9800 !important;
+            outline-offset: 2px !important;
+            box-shadow: none !important;
+            transition: none !important;
+        }
+
+        .btn-action:focus, .btn-action:hover, .btn-action.__gunes_focused__ {
+            box-shadow: none !important;
+            outline: 3px solid #FF9800 !important;
+            transition: none !important;
+        }
+
+        .btn-action-alt {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+        }
+
+        .btn-action-alt:focus, .btn-action-alt:hover, .btn-action-alt.__gunes_focused__ {
+            background: var(--gold-accent);
+            color: #0B0E14;
+            box-shadow: none !important;
+            outline: 3px solid #FF9800 !important;
+            transition: none !important;
+        }
+
+        /* Hızlı arama çipleri */
+        .quick-chips-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .quick-chips-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .quick-chip {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #E2E8F0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.15s ease;
+            text-decoration: none;
+        }
+
+        .quick-chip:focus, .quick-chip:hover {
+            background: rgba(0, 229, 255, 0.22);
+            border-color: var(--cyan-accent);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 0 14px var(--cyan-glow);
+            outline: 2.5px solid var(--cyan-accent) !important;
+        }
+
+        /* ── 4 ADIM KULLANIM KILAVUZU GRID ── */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .guide-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.2s ease;
+            position: relative;
+            outline: none;
+        }
+
+        .guide-card:focus-within, .guide-card:hover {
+            border-color: var(--cyan-accent);
+            background: var(--card-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0, 229, 255, 0.15);
+        }
+
+        .guide-card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .guide-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .guide-card.highlight .guide-card-icon {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: var(--gold-accent);
+        }
+
+        .guide-card-title-wrap h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .guide-card-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        .badge-cyan {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--cyan-accent);
+        }
+
+        .badge-gold {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold-accent);
+        }
+
+        .guide-card p {
+            color: #CBD5E1;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .guide-card p b {
+            color: #FFFFFF;
+        }
+
+        .guide-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .guide-card ul li {
+            font-size: 0.88rem;
+            color: #CBD5E1;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .guide-card ul li .keycap {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--cyan-accent);
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        /* ── ALT BİLGİ & KUMANDA KISAYOL ŞERİDİ ── */
+        .remote-strip {
+            background: rgba(15, 20, 30, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .remote-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: #94A3B8;
+        }
+
+        .remote-item b {
+            color: #E2E8F0;
+        }
+
+        .key-badge {
+            background: #1E293B;
+            border: 1px solid #475569;
+            color: var(--cyan-accent);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .key-badge.gold {
+            color: var(--gold-accent);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ── 1. Hero Başlık Alanı ── -->
+    <header class="hero">
+        <div class="hero-left">
+            <img src="assets/gunes-tv-icon.png" alt="Güneş TV" class="hero-logo" onerror="this.style.display='none'">
+            <div class="hero-text">
+                <h1 data-i18n="heroTitle">Güneş TV Web Gezgini</h1>
+                <p data-i18n="heroSubtitle">Televizyonunuz için optimize edilmiş akıllı web ve video oynatma sistemi</p>
+            </div>
+        </div>
+        <div class="hero-badge">
+            <span data-i18n="heroBadge">⚡ Hızlı &amp; Reklamsız</span>
+        </div>
+    </header>
+
+    <!-- ── 2. Arama & Adres Çubuğu Bilgi Kartı ── -->
+    <section class="search-card">
+        <div class="search-card-top">
+            <div class="search-title">
+                <span class="icon">🔍</span>
+                <span data-i18n="searchTitle">Web'de Arama Yapın veya Adres Girin</span>
+            </div>
+            <div class="search-actions">
+                <button id="btnFocusSearch" type="button" class="btn-action" onclick="focusSearch()" tabindex="0">
+                    <span>🔍</span> <span data-i18n="btnFocusSearch">Adres Çubuğuna Odaklan</span>
+                </button>
+                <button type="button" class="btn-action btn-action-alt" onclick="toggleMouse()" tabindex="0">
+                    <span>🖱️</span> <span data-i18n="btnToggleMouse">Sanal Fareyi Başlat</span>
+                </button>
+            </div>
+        </div>
+
+        <p class="search-desc" data-i18n-html="searchDescHtml">
+            Arama yapmak veya doğrudan bir web sitesine gitmek için ekranın en üstündeki <b>Adres ve Arama Çubuğu</b>nu kullanabilirsiniz. Kumandanızın <b>YUKARI (▲)</b> yön tuşuna basarak adres çubuğuna dilediğiniz zaman geçiş yapabilirsiniz.
+        </p>
+
+        <div class="quick-chips-wrapper">
+            <span class="quick-chips-label" data-i18n="quickLabel">Hızlı Erişim:</span>
+            <button type="button" class="quick-chip" onclick="openYouTubeHub()" tabindex="0">▶️ YouTube Hub</button>
+            <button type="button" class="quick-chip" onclick="doSearch('https://m.youtube.com')" tabindex="0">📺 YouTube Web</button>
+            <button type="button" class="quick-chip" onclick="doSearch('https://www.imdb.com')" tabindex="0">⭐ IMDb</button>
+            <button type="button" class="quick-chip" onclick="doSearch(currentI18n.newsQuery)" tabindex="0" data-i18n="chipNews">📰 Güncel Haberler</button>
+            <button type="button" class="quick-chip" onclick="doSearch(currentI18n.weatherQuery)" tabindex="0" data-i18n="chipWeather">🌦️ Hava Durumu</button>
+        </div>
+    </section>
+
+    <!-- ── 3. Dört Adımda Akıllı Kullanım Kılavuzu ── -->
+    <div class="section-title">
+        <span>📖</span> <span data-i18n="guideSectionTitle">Nasıl Kullanılır?</span>
+    </div>
+
+    <main class="grid-cards">
+
+        <!-- KART 1: Videonun Sayfasına Gidin -->
+        <article class="guide-card" tabindex="0">
+            <div class="guide-card-header">
+                <div class="guide-card-icon">🌐</div>
+                <div class="guide-card-title-wrap">
+                    <h3 data-i18n="card1Title">1. Videonun Sayfasına Gidin</h3>
+                    <span class="guide-card-badge badge-cyan" data-i18n="card1Badge">Adım 1</span>
+                </div>
+            </div>
+            <p data-i18n-html="card1BodyHtml">
+                Üst kısımdaki arama çubuğunu kullanarak veya doğrudan web adresi yazarak izlemek istediğiniz <b>filmin, dizinin ya da videonun bulunduğu sayfaya</b> gidin.
+            </p>
+            <p style="font-size: 0.85rem; color: #94A3B8;">
+                💡 <i data-i18n="card1Tip">Sitelerdeki rahatsız edici reklamlar ve açılır pencereler Güneş TV kalkanı tarafından otomatik olarak engellenir.</i>
+            </p>
+        </article>
+
+        <!-- KART 2: Uzun OK ile Menüyü Açın -->
+        <article class="guide-card highlight" tabindex="0">
+            <div class="guide-card-header">
+                <div class="guide-card-icon">🎬</div>
+                <div class="guide-card-title-wrap">
+                    <h3 data-i18n="card2Title">2. Uzun OK ile Menüyü Açın</h3>
+                    <span class="guide-card-badge badge-gold" data-i18n="card2Badge">⭐ Hızlı İşlemler</span>
+                </div>
+            </div>
+            <p data-i18n-html="card2BodyHtml">
+                Herhangi bir sayfada veya video izlerken kumandanızın <b>OK tuşuna UZUN BASIN (basılı tutun)</b>. Açılan menüden dilediğiniz gibi <b>🎬 Videoyu Dahili Oynatıcıda Aç</b> veya <b>🖱️ Sanal Fareyi Aç</b> seçeneğini seçebilirsiniz.
+            </p>
+            <p style="font-size: 0.85rem; color: #94A3B8;">
+                ✨ <i data-i18n="card2Tip">Güneş TV Oynatıcısı ile videoları harici altyazı, ses seçimi ve donmasız tam ekranda konforla izleyin.</i>
+            </p>
+        </article>
+
+        <!-- KART 3: Sanal Fare (Mouse) Modu -->
+        <article class="guide-card" tabindex="0">
+            <div class="guide-card-header">
+                <div class="guide-card-icon">🖱️</div>
+                <div class="guide-card-title-wrap">
+                    <h3 data-i18n="card3Title">3. Sanal Fare İmleci Kullanımı</h3>
+                    <span class="guide-card-badge badge-cyan" data-i18n="card3Badge">Kullanım Kolaylığı</span>
+                </div>
+            </div>
+            <p data-i18n-html="card3BodyHtml">
+                Kumanda yön tuşlarıyla gezinmesi zor sitelerde, kumandanızın <b>OK tuşuna UZUN BASARAK</b> açılan menüden fareyi başlatabilir veya üstteki <b>Fare</b> butonuna tıklayabilirsiniz.
+            </p>
+            <p style="font-size: 0.85rem; color: #94A3B8;">
+                🎯 <i data-i18n="card3Tip">Sanal fare ekrandaki küçük butonlara, oynatma tuşlarına ve sekmelere tıpkı bilgisayar faresi gibi kolayca tıklamanızı sağlar.</i>
+            </p>
+        </article>
+
+        <!-- KART 4: Yön Tuşları ve Geri Tuşu Kontrolleri -->
+        <article class="guide-card" tabindex="0">
+            <div class="guide-card-header">
+                <div class="guide-card-icon">🎮</div>
+                <div class="guide-card-title-wrap">
+                    <h3 data-i18n="card4Title">4. Fare Kontrolleri &amp; Kapatma</h3>
+                    <span class="guide-card-badge badge-cyan" data-i18n="card4Badge">Kontrol Rehberi</span>
+                </div>
+            </div>
+            <ul>
+                <li>
+                    <span class="keycap" data-i18n="keyLongOk">UZUN OK</span>
+                    <span data-i18n-html="keyLongOkDescHtml"><b>Hızlı Menü:</b> Uzun basarak Oynatıcı ve Fare seçeneklerine anında ulaşın.</span>
+                </li>
+                <li>
+                    <span class="keycap">▲ ▼ ◄ ►</span>
+                    <span data-i18n-html="keyDpadDescHtml"><b>Yön Tuşları:</b> Fare imlecini hareket ettirir (basılı tuttukça seri şekilde hızlanır).</span>
+                </li>
+                <li>
+                    <span class="keycap">OK</span>
+                    <span data-i18n-html="keyOkDescHtml"><b>OK Tuşu:</b> İmlecin bulunduğu yere tıklar.</span>
+                </li>
+                <li>
+                    <span class="keycap" data-i18n="keyBack">GERİ</span>
+                    <span data-i18n-html="keyBackDescHtml"><b>Geri Tuşu:</b> Sanal fare modunu anında kapatır ve normal kumanda kontrolüne döner.</span>
+                </li>
+            </ul>
+        </article>
+
+    </main>
+
+    <!-- ── 4. Kumanda Kısayolları Şeridi ── -->
+    <footer class="remote-strip">
+        <div class="remote-item">
+            <span class="key-badge" data-i18n="footUpKey">▲ Yukarı</span>
+            <span data-i18n="footUpDesc">Adres &amp; Araç Çubuğuna Geç</span>
+        </div>
+        <div class="remote-item">
+            <span class="key-badge" data-i18n="footDownKey">▼ Aşağı</span>
+            <span data-i18n="footDownDesc">Sayfayı Aşağı Kaydır</span>
+        </div>
+        <div class="remote-item">
+            <span class="key-badge gold" data-i18n="footLongOkKey">Uzun OK</span>
+            <span><b data-i18n="footLongOkDesc">Oynatıcı &amp; Fare Menüsü</b></span>
+        </div>
+        <div class="remote-item">
+            <span class="key-badge" data-i18n="footBackKey">🔙 Geri</span>
+            <span data-i18n="footBackDesc">Fareyi Kapat / Geri Git</span>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    const I18N = {
+        tr: {
+            title: "Güneş TV Web Gezgini",
+            heroTitle: "Güneş TV Web Gezgini",
+            heroSubtitle: "Televizyonunuz için optimize edilmiş akıllı web ve video oynatma sistemi",
+            heroBadge: "⚡ Hızlı & Reklamsız",
+            searchTitle: "Web'de Arama Yapın veya Adres Girin",
+            btnFocusSearch: "Adres Çubuğuna Odaklan",
+            btnToggleMouse: "Sanal Fareyi Başlat",
+            searchDescHtml: "Arama yapmak veya doğrudan bir web sitesine gitmek için ekranın en üstündeki <b>Adres ve Arama Çubuğu</b>nu kullanabilirsiniz. Kumandanızın <b>YUKARI (▲)</b> yön tuşuna basarak adres çubuğuna dilediğiniz zaman geçiş yapabilirsiniz.",
+            quickLabel: "Hızlı Erişim:",
+            chipNews: "📰 Güncel Haberler",
+            newsQuery: "son dakika haberler",
+            chipWeather: "🌦️ Hava Durumu",
+            weatherQuery: "hava durumu",
+            guideSectionTitle: "Nasıl Kullanılır?",
+            card1Title: "1. Videonun Sayfasına Gidin",
+            card1Badge: "Adım 1",
+            card1BodyHtml: "Üst kısımdaki arama çubuğunu kullanarak veya doğrudan web adresi yazarak izlemek istediğiniz <b>filmin, dizinin ya da videonun bulunduğu sayfaya</b> gidin.",
+            card1Tip: "Sitelerdeki rahatsız edici reklamlar ve açılır pencereler Güneş TV kalkanı tarafından otomatik olarak engellenir.",
+            card2Title: "2. Uzun OK ile Menüyü Açın",
+            card2Badge: "⭐ Hızlı İşlemler",
+            card2BodyHtml: "Herhangi bir sayfada veya video izlerken kumandanızın <b>OK tuşuna UZUN BASIN (basılı tutun)</b>. Açılan menüden dilediğiniz gibi <b>🎬 Videoyu Dahili Oynatıcıda Aç</b> veya <b>🖱️ Sanal Fareyi Aç</b> seçeneğini seçebilirsiniz.",
+            card2Tip: "Güneş TV Oynatıcısı ile videoları harici altyazı, ses seçimi ve donmasız tam ekranda konforla izleyin.",
+            card3Title: "3. Sanal Fare İmleci Kullanımı",
+            card3Badge: "Kullanım Kolaylığı",
+            card3BodyHtml: "Kumanda yön tuşlarıyla gezinmesi zor sitelerde, kumandanızın <b>OK tuşuna UZUN BASARAK</b> açılan menüden fareyi başlatabilir veya üstteki <b>Fare</b> butonuna tıklayabilirsiniz.",
+            card3Tip: "Sanal fare ekrandaki küçük butonlara, oynatma tuşlarına ve sekmelere tıpkı bilgisayar faresi gibi kolayca tıklamanızı sağlar.",
+            card4Title: "4. Fare Kontrolleri & Kapatma",
+            card4Badge: "Kontrol Rehberi",
+            keyLongOk: "UZUN OK",
+            keyLongOkDescHtml: "<b>Hızlı Menü:</b> Uzun basarak Oynatıcı ve Fare seçeneklerine anında ulaşın.",
+            keyDpadDescHtml: "<b>Yön Tuşları:</b> Fare imlecini hareket ettirir (basılı tuttukça seri şekilde hızlanır).",
+            keyOkDescHtml: "<b>OK Tuşu:</b> İmlecin bulunduğu yere tıklar.",
+            keyBack: "GERİ",
+            keyBackDescHtml: "<b>Geri Tuşu:</b> Sanal fare modunu anında kapatır ve normal kumanda kontrolüne döner.",
+            footUpKey: "▲ Yukarı",
+            footUpDesc: "Adres & Araç Çubuğuna Geç",
+            footDownKey: "▼ Aşağı",
+            footDownDesc: "Sayfayı Aşağı Kaydır",
+            footLongOkKey: "Uzun OK",
+            footLongOkDesc: "Oynatıcı & Fare Menüsü",
+            footBackKey: "🔙 Geri",
+            footBackDesc: "Fareyi Kapat / Geri Git"
+        },
+        en: {
+            title: "Güneş TV Web Browser",
+            heroTitle: "Güneş TV Web Browser",
+            heroSubtitle: "Smart web and video playback system optimized for your television",
+            heroBadge: "⚡ Fast & Ad-Free",
+            searchTitle: "Search the Web or Enter Address",
+            btnFocusSearch: "Focus Address Bar",
+            btnToggleMouse: "Start Virtual Mouse",
+            searchDescHtml: "Use the <b>Address &amp; Search Bar</b> at the top of the screen to search or visit a website directly. Press the <b>UP (▲)</b> directional key on your remote anytime to jump to the address bar.",
+            quickLabel: "Quick Access:",
+            chipNews: "📰 Latest News",
+            newsQuery: "breaking news",
+            chipWeather: "🌦️ Weather Forecast",
+            weatherQuery: "weather forecast",
+            guideSectionTitle: "How to Use?",
+            card1Title: "1. Open the Video Page",
+            card1Badge: "Step 1",
+            card1BodyHtml: "Use the search bar above or type a web address directly to open the page containing the <b>movie, series, or video</b> you want to watch.",
+            card1Tip: "Intrusive ads and pop-ups on websites are automatically blocked by the Güneş TV shield.",
+            card2Title: "2. Long Press OK for Menu",
+            card2Badge: "⭐ Quick Actions",
+            card2BodyHtml: "On any page or while watching a video, <b>LONG PRESS (hold) the OK button</b> on your remote. From the menu, choose <b>🎬 Open Video in Built-in Player</b> or <b>🖱️ Enable Virtual Mouse</b>.",
+            card2Tip: "Watch videos comfortably in Güneş TV Player with external subtitles, audio track selection, and smooth full-screen playback.",
+            card3Title: "3. Using the Virtual Mouse Cursor",
+            card3Badge: "Ease of Use",
+            card3BodyHtml: "On sites that are hard to navigate with D-pad arrows, <b>LONG PRESS OK</b> to launch the mouse from the quick menu, or click the <b>Mouse</b> button at the top.",
+            card3Tip: "The virtual mouse lets you easily click small buttons, play controls, and tabs just like a computer mouse.",
+            card4Title: "4. Mouse Controls & Exit",
+            card4Badge: "Control Guide",
+            keyLongOk: "LONG OK",
+            keyLongOkDescHtml: "<b>Quick Menu:</b> Hold to instantly access Player and Mouse options.",
+            keyDpadDescHtml: "<b>Arrow Keys:</b> Move the mouse cursor (accelerates smoothly when held down).",
+            keyOkDescHtml: "<b>OK Key:</b> Clicks at the cursor position.",
+            keyBack: "BACK",
+            keyBackDescHtml: "<b>Back Key:</b> Instantly closes virtual mouse mode and returns to normal remote control.",
+            footUpKey: "▲ Up",
+            footUpDesc: "Jump to Address & Toolbar",
+            footDownKey: "▼ Down",
+            footDownDesc: "Scroll Page Down",
+            footLongOkKey: "Long OK",
+            footLongOkDesc: "Player & Mouse Menu",
+            footBackKey: "🔙 Back",
+            footBackDesc: "Close Mouse / Go Back"
+        },
+        fr: {
+            title: "Navigateur Web Güneş TV",
+            heroTitle: "Navigateur Web Güneş TV",
+            heroSubtitle: "Système intelligent de navigation web et de lecture vidéo optimisé pour votre téléviseur",
+            heroBadge: "⚡ Rapide & Sans Pub",
+            searchTitle: "Rechercher sur le Web ou Saisir une Adresse",
+            btnFocusSearch: "Aller à la Barre d'Adresse",
+            btnToggleMouse: "Démarrer la Souris Virtuelle",
+            searchDescHtml: "Utilisez la <b>Barre d'Adresse et de Recherche</b> en haut de l'écran pour rechercher ou visiter un site web. Appuyez sur la touche <b>HAUT (▲)</b> de votre télécommande à tout moment pour y accéder.",
+            quickLabel: "Accès Rapide :",
+            chipNews: "📰 Actualités",
+            newsQuery: "actualités en direct",
+            chipWeather: "🌦️ Météo",
+            weatherQuery: "météo",
+            guideSectionTitle: "Mode d'Emploi",
+            card1Title: "1. Ouvrir la Page Vidéo",
+            card1Badge: "Étape 1",
+            card1BodyHtml: "Utilisez la barre de recherche ci-dessus ou saisissez une adresse web pour accéder à la page du <b>film, de la série ou de la vidéo</b> que vous souhaitez regarder.",
+            card1Tip: "Les publicités gênantes et les fenêtres pop-up sont automatiquement bloquées par le bouclier Güneş TV.",
+            card2Title: "2. Appui Long sur OK pour le Menu",
+            card2Badge: "⭐ Actions Rapides",
+            card2BodyHtml: "Sur n'importe quelle page ou vidéo, faites un <b>APPUI LONG sur le bouton OK</b> de votre télécommande. Choisissez ensuite <b>🎬 Ouvrir dans le Lecteur Intégré</b> ou <b>🖱️ Activer la Souris Virtuelle</b>.",
+            card2Tip: "Profitez de vos vidéos dans le lecteur Güneş TV avec sous-titres externes, choix audio et plein écran fluide.",
+            card3Title: "3. Utilisation du Curseur Virtuel",
+            card3Badge: "Simplicité",
+            card3BodyHtml: "Sur les sites difficiles à parcourir avec les flèches, faites un <b>APPUI LONG sur OK</b> pour lancer la souris depuis le menu rapide, ou cliquez sur <b>Souris</b> en haut.",
+            card3Tip: "La souris virtuelle vous permet de cliquer facilement sur les petits boutons, contrôles vidéo et onglets comme sur un ordinateur.",
+            card4Title: "4. Contrôles de la Souris & Quitter",
+            card4Badge: "Guide des Touches",
+            keyLongOk: "OK LONG",
+            keyLongOkDescHtml: "<b>Menu Rapide :</b> Maintenez enfoncé pour accéder aux options Lecteur et Souris.",
+            keyDpadDescHtml: "<b>Touches Directionnelles :</b> Déplacent le curseur (accélère lorsqu'elles sont maintenues).",
+            keyOkDescHtml: "<b>Touche OK :</b> Clique à l'emplacement du curseur.",
+            keyBack: "RETOUR",
+            keyBackDescHtml: "<b>Touche Retour :</b> Ferme immédiatement la souris virtuelle et revient au contrôle normal.",
+            footUpKey: "▲ Haut",
+            footUpDesc: "Aller à la Barre d'Adresse",
+            footDownKey: "▼ Bas",
+            footDownDesc: "Faire Défiler la Page",
+            footLongOkKey: "OK Long",
+            footLongOkDesc: "Menu Lecteur & Souris",
+            footBackKey: "🔙 Retour",
+            footBackDesc: "Fermer Souris / Retour"
+        },
+        de: {
+            title: "Güneş TV Webbrowser",
+            heroTitle: "Güneş TV Webbrowser",
+            heroSubtitle: "Intelligentes Web- und Videowiedergabesystem, optimiert für Ihren Fernseher",
+            heroBadge: "⚡ Schnell & Werbefrei",
+            searchTitle: "Im Web Suchen oder Adresse Eingeben",
+            btnFocusSearch: "Zur Adressleiste Wechseln",
+            btnToggleMouse: "Virtuelle Maus Starten",
+            searchDescHtml: "Verwenden Sie die <b>Adress- &amp; Suchleiste</b> oben auf dem Bildschirm, um zu suchen oder direkt eine Website zu öffnen. Drücken Sie jederzeit <b>OBEN (▲)</b> auf Ihrer Fernbedienung, um dorthin zu springen.",
+            quickLabel: "Schnellzugriff:",
+            chipNews: "📰 Aktuelle Nachrichten",
+            newsQuery: "aktuelle nachrichten",
+            chipWeather: "🌦️ Wetter",
+            weatherQuery: "wettervorhersage",
+            guideSectionTitle: "Anleitung",
+            card1Title: "1. Videoseite Öffnen",
+            card1Badge: "Schritt 1",
+            card1BodyHtml: "Nutzen Sie die Suchleiste oben oder geben Sie eine Webadresse ein, um zur Seite des gewünschten <b>Films, der Serie oder des Videos</b> zu gelangen.",
+            card1Tip: "Störende Werbung und Pop-ups auf Websites werden automatisch vom Güneş TV-Schutz blockiert.",
+            card2Title: "2. Menü mit Langem OK Öffnen",
+            card2Badge: "⭐ Schnellaktionen",
+            card2BodyHtml: "Halten Sie auf einer Seite oder bei einem Video die <b>OK-Taste LANG GEDRÜCKT</b>. Im Menü können Sie <b>🎬 Video im Integrierten Player Öffnen</b> oder <b>🖱️ Virtuelle Maus Aktivieren</b> wählen.",
+            card2Tip: "Genießen Sie Videos im Güneş TV-Player mit externen Untertiteln, Tonspurwahl und ruckelfreiem Vollbild.",
+            card3Title: "3. Virtuellen Mauszeiger Verwenden",
+            card3Badge: "Bedienkomfort",
+            card3BodyHtml: "Auf Seiten, die mit den Pfeiltasten schwer zu bedienen sind, halten Sie <b>OK LANG GEDRÜCKT</b>, um die Maus über das Schnellmenü zu starten, oder klicken Sie oben auf <b>Maus</b>.",
+            card3Tip: "Mit der virtuellen Maus klicken Sie kleine Buttons, Wiedergabesteuerungen und Tabs so einfach wie am PC.",
+            card4Title: "4. Maussteuerung & Beenden",
+            card4Badge: "Steuerungsführer",
+            keyLongOk: "LANGES OK",
+            keyLongOkDescHtml: "<b>Schnellmenü:</b> Gedrückt halten für sofortigen Zugriff auf Player- und Mausoptionen.",
+            keyDpadDescHtml: "<b>Richtungstasten:</b> Bewegen den Mauszeiger (beschleunigt beim Gedrückthalten).",
+            keyOkDescHtml: "<b>OK-Taste:</b> Klickt an der aktuellen Zeigerposition.",
+            keyBack: "ZURÜCK",
+            keyBackDescHtml: "<b>Zurück-Taste:</b> Beendet den Mausmodus sofort und kehrt zur normalen Fernbedienung zurück.",
+            footUpKey: "▲ Oben",
+            footUpDesc: "Zur Adress- & Symbolleiste",
+            footDownKey: "▼ Unten",
+            footDownDesc: "Seite nach Unten Scrollen",
+            footLongOkKey: "Langes OK",
+            footLongOkDesc: "Player- & Mausmenü",
+            footBackKey: "🔙 Zurück",
+            footBackDesc: "Maus Schließen / Zurück"
+        },
+        es: {
+            title: "Navegador Web Güneş TV",
+            heroTitle: "Navegador Web Güneş TV",
+            heroSubtitle: "Sistema inteligente de navegación web y reproducción de vídeo optimizado para tu televisor",
+            heroBadge: "⚡ Rápido y Sin Anuncios",
+            searchTitle: "Buscar en la Web o Ingresar Dirección",
+            btnFocusSearch: "Ir a la Barra de Direcciones",
+            btnToggleMouse: "Iniciar Ratón Virtual",
+            searchDescHtml: "Usa la <b>Barra de Direcciones y Búsqueda</b> en la parte superior para buscar o visitar un sitio web directamente. Pulsa la tecla <b>ARRIBA (▲)</b> de tu mando en cualquier momento para ir a ella.",
+            quickLabel: "Acceso Rápido:",
+            chipNews: "📰 Últimas Noticias",
+            newsQuery: "últimas noticias",
+            chipWeather: "🌦️ El Tiempo",
+            weatherQuery: "pronóstico del tiempo",
+            guideSectionTitle: "¿Cómo Usar?",
+            card1Title: "1. Ve a la Página del Vídeo",
+            card1Badge: "Paso 1",
+            card1BodyHtml: "Usa la barra de búsqueda superior o escribe una dirección web para ir a la página de la <b>película, serie o vídeo</b> que deseas ver.",
+            card1Tip: "Los anuncios molestos y ventanas emergentes se bloquean automáticamente con el escudo de Güneş TV.",
+            card2Title: "2. Mantén OK para Abrir el Menú",
+            card2Badge: "⭐ Acciones Rápidas",
+            card2BodyHtml: "En cualquier página o vídeo, <b>MANTÉN PULSADO el botón OK</b> de tu mando. En el menú podrás elegir <b>🎬 Abrir Vídeo en el Reproductor</b> o <b>🖱️ Activar Ratón Virtual</b>.",
+            card2Tip: "Disfruta tus vídeos en el reproductor de Güneş TV con subtítulos externos, selección de audio y pantalla completa fluida.",
+            card3Title: "3. Uso del Cursor de Ratón Virtual",
+            card3Badge: "Comodidad",
+            card3BodyHtml: "En sitios difíciles de navegar con las flechas, <b>MANTÉN PULSADO OK</b> para iniciar el ratón desde el menú rápido o pulsa el botón <b>Ratón</b> arriba.",
+            card3Tip: "El ratón virtual te permite hacer clic fácilmente en botones pequeños, controles de vídeo y pestañas como en un PC.",
+            card4Title: "4. Controles del Ratón y Cierre",
+            card4Badge: "Guía de Control",
+            keyLongOk: "OK LARGO",
+            keyLongOkDescHtml: "<b>Menú Rápido:</b> Mantén pulsado para acceder al instante a las opciones de Reproductor y Ratón.",
+            keyDpadDescHtml: "<b>Flechas:</b> Mueven el puntero del ratón (acelera al mantener pulsado).",
+            keyOkDescHtml: "<b>Botón OK:</b> Hace clic donde apunta el cursor.",
+            keyBack: "ATRÁS",
+            keyBackDescHtml: "<b>Botón Atrás:</b> Cierra de inmediato el ratón virtual y vuelve al control normal.",
+            footUpKey: "▲ Arriba",
+            footUpDesc: "Ir a Barra de Direcciones",
+            footDownKey: "▼ Abajo",
+            footDownDesc: "Desplazar Página Abajo",
+            footLongOkKey: "OK Largo",
+            footLongOkDesc: "Menú Reproductor y Ratón",
+            footBackKey: "🔙 Atrás",
+            footBackDesc: "Cerrar Ratón / Volver"
+        },
+        it: {
+            title: "Browser Web Güneş TV",
+            heroTitle: "Browser Web Güneş TV",
+            heroSubtitle: "Sistema intelligente di navigazione web e riproduzione video ottimizzato per la tua TV",
+            heroBadge: "⚡ Veloce e Senza Pubblicità",
+            searchTitle: "Cerca sul Web o Inserisci Indirizzo",
+            btnFocusSearch: "Vai alla Barra degli Indirizzi",
+            btnToggleMouse: "Avvia Mouse Virtuale",
+            searchDescHtml: "Usa la <b>Barra degli Indirizzi e Ricerca</b> in alto sullo schermo per cercare o visitare un sito web. Premi il tasto <b>SU (▲)</b> del telecomando in qualsiasi momento per raggiungerla.",
+            quickLabel: "Accesso Rapido:",
+            chipNews: "📰 Ultime Notizie",
+            newsQuery: "ultime notizie",
+            chipWeather: "🌦️ Meteo",
+            weatherQuery: "previsioni meteo",
+            guideSectionTitle: "Come Usarlo?",
+            card1Title: "1. Vai alla Pagina del Video",
+            card1Badge: "Passo 1",
+            card1BodyHtml: "Usa la barra di ricerca in alto o scrivi un indirizzo web per aprire la pagina del <b>film, della serie o del video</b> che desideri guardare.",
+            card1Tip: "Pubblicità fastidiose e pop-up vengono bloccati automaticamente dallo scudo di Güneş TV.",
+            card2Title: "2. Tieni Premuto OK per il Menu",
+            card2Badge: "⭐ Azioni Rapide",
+            card2BodyHtml: "Su qualsiasi pagina o video, <b>TIENI PREMUTO il tasto OK</b> del telecomando. Dal menu puoi scegliere <b>🎬 Apri Video nel Player Integrato</b> o <b>🖱️ Attiva Mouse Virtuale</b>.",
+            card2Tip: "Guarda i video nel Player Güneş TV con sottotitoli esterni, selezione audio e schermo intero fluido.",
+            card3Title: "3. Uso del Cursore Mouse Virtuale",
+            card3Badge: "Facilità d'Uso",
+            card3BodyHtml: "Sui siti difficili da navigare con le frecce, <b>TIENI PREMUTO OK</b> per avviare il mouse dal menu rapido o premi il pulsante <b>Mouse</b> in alto.",
+            card3Tip: "Il mouse virtuale ti consente di cliccare facilmente su piccoli pulsanti, controlli video e schede come su un PC.",
+            card4Title: "4. Controlli Mouse e Chiusura",
+            card4Badge: "Guida ai Comandi",
+            keyLongOk: "OK LUNGO",
+            keyLongOkDescHtml: "<b>Menu Rapido:</b> Tieni premuto per accedere subito a Player e Mouse.",
+            keyDpadDescHtml: "<b>Tasti Direzionali:</b> Muovono il cursore del mouse (accelera tenendoli premuti).",
+            keyOkDescHtml: "<b>Tasto OK:</b> Clicca nella posizione del cursore.",
+            keyBack: "INDIETRO",
+            keyBackDescHtml: "<b>Tasto Indietro:</b> Chiude subito il mouse virtuale e torna al controllo normale.",
+            footUpKey: "▲ Su",
+            footUpDesc: "Vai alla Barra Indirizzi",
+            footDownKey: "▼ Giù",
+            footDownDesc: "Scorri Pagina Giù",
+            footLongOkKey: "OK Lungo",
+            footLongOkDesc: "Menu Player e Mouse",
+            footBackKey: "🔙 Indietro",
+            footBackDesc: "Chiudi Mouse / Indietro"
+        },
+        pt: {
+            title: "Navegador Web Güneş TV",
+            heroTitle: "Navegador Web Güneş TV",
+            heroSubtitle: "Sistema inteligente de navegação web e reprodução de vídeo otimizado para a sua TV",
+            heroBadge: "⚡ Rápido e Sem Anúncios",
+            searchTitle: "Pesquisar na Web ou Inserir Endereço",
+            btnFocusSearch: "Focar Barra de Endereço",
+            btnToggleMouse: "Iniciar Rato Virtual",
+            searchDescHtml: "Use a <b>Barra de Endereço e Pesquisa</b> no topo do ecrã para pesquisar ou aceder diretamente a um site. Prima a tecla <b>CIMA (▲)</b> no comando a qualquer momento para ir para a barra.",
+            quickLabel: "Acesso Rápido:",
+            chipNews: "📰 Últimas Notícias",
+            newsQuery: "últimas notícias",
+            chipWeather: "🌦️ Meteorologia",
+            weatherQuery: "previsão do tempo",
+            guideSectionTitle: "Como Usar?",
+            card1Title: "1. Aceda à Página do Vídeo",
+            card1Badge: "Passo 1",
+            card1BodyHtml: "Use a barra de pesquisa acima ou escreva um endereço web para ir à página do <b>filme, série ou vídeo</b> que pretende assistir.",
+            card1Tip: "Anúncios incómodos e pop-ups são bloqueados automaticamente pelo escudo Güneş TV.",
+            card2Title: "2. Mantenha OK para Abrir o Menu",
+            card2Badge: "⭐ Ações Rápidas",
+            card2BodyHtml: "Em qualquer página ou vídeo, <b>MANTENHA PREMIDO o botão OK</b> do comando. No menu, escolha <b>🎬 Abrir Vídeo no Leitor Interno</b> ou <b>🖱️ Ativar Rato Virtual</b>.",
+            card2Tip: "Veja vídeos no leitor Güneş TV com legendas externas, escolha de áudio e ecrã inteiro fluido.",
+            card3Title: "3. Utilização do Cursor Virtual",
+            card3Badge: "Facilidade",
+            card3BodyHtml: "Em sites difíceis de navegar com as setas, <b>MANTENHA PREMIDO OK</b> para iniciar o rato no menu rápido ou clique no botão <b>Rato</b> no topo.",
+            card3Tip: "O rato virtual permite clicar facilmente em botões pequenos, controlos de reprodução e separadores como num computador.",
+            card4Title: "4. Controlos do Rato e Saída",
+            card4Badge: "Guia de Controlo",
+            keyLongOk: "OK LONGO",
+            keyLongOkDescHtml: "<b>Menu Rápido:</b> Mantenha premido para aceder logo ao Leitor e Rato.",
+            keyDpadDescHtml: "<b>Setas:</b> Movem o cursor do rato (acelera ao manter premido).",
+            keyOkDescHtml: "<b>Botão OK:</b> Clica no local onde está o cursor.",
+            keyBack: "VOLTAR",
+            keyBackDescHtml: "<b>Botão Voltar:</b> Fecha o modo rato virtual e volta ao comando normal.",
+            footUpKey: "▲ Cima",
+            footUpDesc: "Ir para Barra de Endereço",
+            footDownKey: "▼ Baixo",
+            footDownDesc: "Descer Página",
+            footLongOkKey: "OK Longo",
+            footLongOkDesc: "Menu Leitor e Rato",
+            footBackKey: "🔙 Voltar",
+            footBackDesc: "Fechar Rato / Voltar"
+        },
+        sv: {
+            title: "Güneş TV Webbläsare",
+            heroTitle: "Güneş TV Webbläsare",
+            heroSubtitle: "Smart webb- och videouppspelningssystem optimerat för din TV",
+            heroBadge: "⚡ Snabb & Reklamfri",
+            searchTitle: "Sök på Webben eller Ange Adress",
+            btnFocusSearch: "Fokusera Adressfältet",
+            btnToggleMouse: "Starta Virtuell Mus",
+            searchDescHtml: "Använd <b>Adress- och sökfältet</b> längst upp på skärmen för att söka eller besöka en webbplats. Tryck på <b>UPP (▲)</b> på fjärrkontrollen när som helst för att hoppa dit.",
+            quickLabel: "Snabbåtkomst:",
+            chipNews: "📰 Senaste Nytt",
+            newsQuery: "senaste nyheterna",
+            chipWeather: "🌦️ Väderprognos",
+            weatherQuery: "väderprognos",
+            guideSectionTitle: "Hur Använder Man?",
+            card1Title: "1. Öppna Videosidan",
+            card1Badge: "Steg 1",
+            card1BodyHtml: "Använd sökfältet ovan eller skriv en webbadress för att öppna sidan med <b>filmen, serien eller videon</b> du vill se.",
+            card1Tip: "Störande annonser och popup-fönster blockeras automatiskt av Güneş TV-skyddet.",
+            card2Title: "2. Håll OK för Menyn",
+            card2Badge: "⭐ Snabbåtgärder",
+            card2BodyHtml: "På valfri sida eller video, <b>HÅLL IN OK-knappen</b> på fjärrkontrollen. Välj sedan <b>🎬 Öppna Video i Inbyggd Spelare</b> eller <b>🖱️ Aktivera Virtuell Mus</b>.",
+            card2Tip: "Se videor i Güneş TV-spelaren med externa undertexter, ljudval och jämn helskärm.",
+            card3Title: "3. Använda Virtuell Muspekare",
+            card3Badge: "Användarvänligt",
+            card3BodyHtml: "På sidor som är svåra att styra med piltangenterna, <b>HÅLL IN OK</b> för att starta musen från snabbmenyn eller klicka på <b>Mus</b> högst upp.",
+            card3Tip: "Den virtuella musen låter dig enkelt klicka på små knappar, uppspelningskontroller och flikar som med en datormus.",
+            card4Title: "4. Muskontroller & Avsluta",
+            card4Badge: "Kontrollguide",
+            keyLongOk: "LÅNG OK",
+            keyLongOkDescHtml: "<b>Snabbmeny:</b> Håll in för direkt åtkomst till Spelare och Mus.",
+            keyDpadDescHtml: "<b>Piltangenter:</b> Flyttar muspekaren (accelererar när den hålls nere).",
+            keyOkDescHtml: "<b>OK-knapp:</b> Klickar där pekaren befinner sig.",
+            keyBack: "TILLBAKA",
+            keyBackDescHtml: "<b>Tillbaka-knapp:</b> Stänger omedelbart virtuellt musläge och återgår till vanlig styrning.",
+            footUpKey: "▲ Upp",
+            footUpDesc: "Till Adress- & Verktygsfält",
+            footDownKey: "▼ Ner",
+            footDownDesc: "Rulla Sidan Nedåt",
+            footLongOkKey: "Lång OK",
+            footLongOkDesc: "Spelar- & Musmeny",
+            footBackKey: "🔙 Tillbaka",
+            footBackDesc: "Stäng Mus / Gå Tillbaka"
+        },
+        bg: {
+            title: "Уеб Браузър Güneş TV",
+            heroTitle: "Уеб Браузър Güneş TV",
+            heroSubtitle: "Интелигентна система за уеб сърфиране и видео, оптимизирана за вашия телевизор",
+            heroBadge: "⚡ Бърз & Без Реклами",
+            searchTitle: "Търсете в Мрежата или Въведете Адрес",
+            btnFocusSearch: "Фокус върху Адресната Лента",
+            btnToggleMouse: "Старт на Виртуална Мишка",
+            searchDescHtml: "Използвайте <b>Адресната лента и търсачката</b> в горната част на екрана, за да търсите или отворите уебсайт. Натиснете <b>НАГОРЕ (▲)</b> на дистанционното по всяко време, за да преминете към нея.",
+            quickLabel: "Бърз Достъп:",
+            chipNews: "📰 Актуални Новини",
+            newsQuery: "последни новини",
+            chipWeather: "🌦️ Прогноза за Времето",
+            weatherQuery: "прогноза за времето",
+            guideSectionTitle: "Как се Използва?",
+            card1Title: "1. Отворете Страницата с Видеото",
+            card1Badge: "Стъпка 1",
+            card1BodyHtml: "Използвайте лентата за търсене или въведете адрес, за да отидете на страницата на <b>филма, сериала или видеото</b>, което искате да гледате.",
+            card1Tip: "Досадните реклами и изскачащите прозорци се блокират автоматично от щита на Güneş TV.",
+            card2Title: "2. Задръжте OK за Менюто",
+            card2Badge: "⭐ Бързи Действия",
+            card2BodyHtml: "На всяка страница или видео <b>ЗАДРЪЖТЕ бутона OK</b> на дистанционното. Изберете <b>🎬 Отвори Видеото в Плеъра</b> или <b>🖱️ Включи Виртуална Мишка</b>.",
+            card2Tip: "Гледайте видео в плеъра на Güneş TV с външни субтитри, избор на аудио и плавен цял екран.",
+            card3Title: "3. Използване на Виртуална Мишка",
+            card3Badge: "Удобство",
+            card3BodyHtml: "При сайтове, трудни за навигация със стрелки, <b>ЗАДРЪЖТЕ OK</b>, за да пуснете мишката от менюто, или натиснете бутона <b>Мишка</b> горе.",
+            card3Tip: "Виртуалната мишка ви позволява лесно да кликвате върху малки бутони, контроли и раздели като с компютърна мишка.",
+            card4Title: "4. Управление на Мишката & Изход",
+            card4Badge: "Ръководство",
+            keyLongOk: "ДЪЛЪГ OK",
+            keyLongOkDescHtml: "<b>Бързо Меню:</b> Задръжте за незабавен достъп до опциите за Плеър и Мишка.",
+            keyDpadDescHtml: "<b>Стрелки:</b> Движат курсора на мишката (ускорява при задържане).",
+            keyOkDescHtml: "<b>Бутон OK:</b> Кликва на мястото на курсора.",
+            keyBack: "НАЗАД",
+            keyBackDescHtml: "<b>Бутон Назад:</b> Затваря веднага виртуалната мишка и връща нормалното управление.",
+            footUpKey: "▲ Нагоре",
+            footUpDesc: "Към Адресната Лента",
+            footDownKey: "▼ Надолу",
+            footDownDesc: "Превърти Надолу",
+            footLongOkKey: "Дълъг OK",
+            footLongOkDesc: "Меню Плеър & Мишка",
+            footBackKey: "🔙 Назад",
+            footBackDesc: "Затвори Мишка / Назад"
+        },
+        ro: {
+            title: "Browser Web Güneş TV",
+            heroTitle: "Browser Web Güneş TV",
+            heroSubtitle: "Sistem inteligent de navigare web și redare video optimizat pentru televizorul tău",
+            heroBadge: "⚡ Rapid & Fără Reclame",
+            searchTitle: "Caută pe Web sau Introdu Adresa",
+            btnFocusSearch: "Mergi la Bara de Adrese",
+            btnToggleMouse: "Pornește Mouse-ul Virtual",
+            searchDescHtml: "Folosește <b>Bara de Adrese și Căutare</b> din partea de sus pentru a căuta sau a deschide un site web. Apasă tasta <b>SUS (▲)</b> de pe telecomandă oricând pentru a ajunge la ea.",
+            quickLabel: "Acces Rapid:",
+            chipNews: "📰 Știri de Ultimă Oră",
+            newsQuery: "știri de ultimă oră",
+            chipWeather: "🌦️ Vremea",
+            weatherQuery: "prognoza meteo",
+            guideSectionTitle: "Cum se Utilizează?",
+            card1Title: "1. Deschide Pagina Videoclipului",
+            card1Badge: "Pasul 1",
+            card1BodyHtml: "Folosește bara de căutare de sus sau scrie o adresă web pentru a merge la pagina <b>filmului, serialului sau videoclipului</b> dorit.",
+            card1Tip: "Reclamele deranjante și ferestrele pop-up sunt blocate automat de scutul Güneş TV.",
+            card2Title: "2. Apasă Lung OK pentru Meniu",
+            card2Badge: "⭐ Acțiuni Rapide",
+            card2BodyHtml: "Pe orice pagină sau video, <b>APASĂ LUNG butonul OK</b> de pe telecomandă. Din meniu poți alege <b>🎬 Deschide Video în Playerul Intern</b> sau <b>🖱️ Activează Mouse Virtual</b>.",
+            card2Tip: "Urmărește videoclipuri în Playerul Güneş TV cu subtitrări externe, alegere audio și ecran complet fluid.",
+            card3Title: "3. Folosirea Cursorului Virtual",
+            card3Badge: "Ușurință în Utilizare",
+            card3BodyHtml: "Pe site-uri greu de navigat cu săgețile, <b>APASĂ LUNG OK</b> pentru a porni mouse-ul din meniul rapid sau apasă butonul <b>Mouse</b> de sus.",
+            card3Tip: "Mouse-ul virtual îți permite să apeși ușor pe butoane mici, controale de redare și file ca pe un PC.",
+            card4Title: "4. Controale Mouse & Închidere",
+            card4Badge: "Ghid de Control",
+            keyLongOk: "OK LUNG",
+            keyLongOkDescHtml: "<b>Meniu Rapid:</b> Ține apăsat pentru acces instant la opțiunile Player și Mouse.",
+            keyDpadDescHtml: "<b>Săgeți:</b> Mută cursorul mouse-ului (accelerează când ții apăsat).",
+            keyOkDescHtml: "<b>Tasta OK:</b> Face clic la poziția cursorului.",
+            keyBack: "ÎNAPOI",
+            keyBackDescHtml: "<b>Tasta Înapoi:</b> Închide instant mouse-ul virtual și revine la controlul normal.",
+            footUpKey: "▲ Sus",
+            footUpDesc: "Mergi la Bara de Adrese",
+            footDownKey: "▼ Jos",
+            footDownDesc: "Derulează Pagina în Jos",
+            footLongOkKey: "OK Lung",
+            footLongOkDesc: "Meniu Player & Mouse",
+            footBackKey: "🔙 Înapoi",
+            footBackDesc: "Închide Mouse / Înapoi"
+        },
+        nl: {
+            title: "Güneş TV Webbrowser",
+            heroTitle: "Güneş TV Webbrowser",
+            heroSubtitle: "Slim web- en videoweergavesysteem geoptimaliseerd voor uw televisie",
+            heroBadge: "⚡ Snel & Reclamevrij",
+            searchTitle: "Zoek op Internet of Voer Adres in",
+            btnFocusSearch: "Naar Adresbalk Gaan",
+            btnToggleMouse: "Virtuele Muis Starten",
+            searchDescHtml: "Gebruik de <b>Adres- en Zoekbalk</b> bovenaan het scherm om te zoeken of een website te bezoeken. Druk op elk moment op <b>OMHOOG (▲)</b> op uw afstandsbediening om ernaartoe te gaan.",
+            quickLabel: "Snelle Toegang:",
+            chipNews: "📰 Laatste Nieuws",
+            newsQuery: "laatste nieuws",
+            chipWeather: "🌦️ Weersverwachting",
+            weatherQuery: "weerbericht",
+            guideSectionTitle: "Hoe te Gebruiken?",
+            card1Title: "1. Ga naar de Videopagina",
+            card1Badge: "Stap 1",
+            card1BodyHtml: "Gebruik de zoekbalk hierboven of typ een webadres om naar de pagina te gaan van de <b>film, serie of video</b> die u wilt kijken.",
+            card1Tip: "Storende advertenties en pop-ups worden automatisch geblokkeerd door het Güneş TV-schild.",
+            card2Title: "2. Houd OK Ingedrukt voor Menu",
+            card2Badge: "⭐ Snelle Acties",
+            card2BodyHtml: "Houd op elke pagina of video de <b>OK-knop LANG INGEDRUKT</b>. Kies in het menu <b>🎬 Video Openen in Ingebouwde Speler</b> of <b>🖱️ Virtuele Muis Inschakelen</b>.",
+            card2Tip: "Bekijk video's in de Güneş TV-speler met externe ondertitels, audiokeuze en vloeiend volledig scherm.",
+            card3Title: "3. Virtuele Muiscursor Gebruiken",
+            card3Badge: "Gebruiksgemak",
+            card3BodyHtml: "Op sites die lastig te bedienen zijn met pijltjestoetsen, houdt u <b>OK LANG INGEDRUKT</b> om de muis te starten of klikt u bovenaan op <b>Muis</b>.",
+            card3Tip: "Met de virtuele muis klikt u moeiteloos op kleine knoppen, afspeelbediening en tabbladen zoals met een computermuis.",
+            card4Title: "4. Muisbediening & Sluiten",
+            card4Badge: "Bedieningsgids",
+            keyLongOk: "LANG OK",
+            keyLongOkDescHtml: "<b>Snelmenu:</b> Houd ingedrukt voor directe toegang tot Speler- en Muisopties.",
+            keyDpadDescHtml: "<b>Pijltoetsen:</b> Verplaatsen de muiscursor (versnelt bij ingedrukt houden).",
+            keyOkDescHtml: "<b>OK-toets:</b> Klikt op de positie van de cursor.",
+            keyBack: "TERUG",
+            keyBackDescHtml: "<b>Terug-toets:</b> Sluit de virtuele muis direct en keert terug naar normale bediening.",
+            footUpKey: "▲ Omhoog",
+            footUpDesc: "Naar Adres- & Werkbalk",
+            footDownKey: "▼ Omlaag",
+            footDownDesc: "Pagina Omlaag Scrollen",
+            footLongOkKey: "Lang OK",
+            footLongOkDesc: "Speler- & Muismenu",
+            footBackKey: "🔙 Terug",
+            footBackDesc: "Muis Sluiten / Terug"
+        },
+        el: {
+            title: "Πρόγραμμα Περιήγησης Güneş TV",
+            heroTitle: "Πρόγραμμα Περιήγησης Güneş TV",
+            heroSubtitle: "Έξυπνο σύστημα πλοήγησης ιστού και αναπαραγωγής βίντεο βελτιστοποιημένο για την τηλεόρασή σας",
+            heroBadge: "⚡ Γρήγορο & Χωρίς Διαφημίσεις",
+            searchTitle: "Αναζήτηση στον Ιστό ή Εισαγωγή Διεύθυνσης",
+            btnFocusSearch: "Εστίαση στη Γραμμή Διευθύνσεων",
+            btnToggleMouse: "Εκκίνηση Εικονικού Ποντικιού",
+            searchDescHtml: "Χρησιμοποιήστε τη <b>Γραμμή Διευθύνσεων και Αναζήτησης</b> στο επάνω μέρος για αναζήτηση ή επίσκεψη ιστοσελίδας. Πατήστε <b>ΠΑΝΩ (▲)</b> στο τηλεχειριστήριο ανά πάσα στιγμή για να μεταβείτε εκεί.",
+            quickLabel: "Γρήγορη Πρόσβαση:",
+            chipNews: "📰 Τελευταία Νέα",
+            newsQuery: "τελευταία νέα",
+            chipWeather: "🌦️ Καιρός",
+            weatherQuery: "πρόγνωση καιρού",
+            guideSectionTitle: "Πώς Χρησιμοποιείται;",
+            card1Title: "1. Μεταβείτε στη Σελίδα του Βίντεο",
+            card1Badge: "Βήμα 1",
+            card1BodyHtml: "Χρησιμοποιήστε την αναζήτηση ή πληκτρολογήστε μια διεύθυνση για να μεταβείτε στη σελίδα της <b>ταινίας, σειράς ή βίντεο</b> που θέλετε να δείτε.",
+            card1Tip: "Οι ενοχλητικές διαφημίσεις και τα αναδυόμενα παράθυρα αποκλείονται αυτόματα από την ασπίδα του Güneş TV.",
+            card2Title: "2. Κρατήστε Πατημένο το OK για Μενού",
+            card2Badge: "⭐ Γρήγορες Ενέργειες",
+            card2BodyHtml: "Σε οποιαδήποτε σελίδα ή βίντεο, <b>ΚΡΑΤΗΣΤΕ ΠΑΤΗΜΕΝΟ το κουμπί OK</b>. Από το μενού επιλέξτε <b>🎬 Άνοιγμα Βίντεο στον Ενσωματωμένο Player</b> ή <b>🖱️ Ενεργοποίηση Εικονικού Ποντικιού</b>.",
+            card2Tip: "Απολαύστε βίντεο στον Player του Güneş TV με εξωτερικούς υπότιτλους, επιλογή ήχου και ομαλή πλήρη οθόνη.",
+            card3Title: "3. Χρήση Εικονικού Δείκτη Ποντικιού",
+            card3Badge: "Ευκολία Χρήσης",
+            card3BodyHtml: "Σε ιστοσελίδες δύσκολες για πλοήγηση με βελάκια, <b>ΚΡΑΤΗΣΤΕ ΠΑΤΗΜΕΝΟ το OK</b> για εκκίνηση του ποντικιού ή πατήστε <b>Ποντίκι</b> επάνω.",
+            card3Tip: "Το εικονικό ποντίκι σάς επιτρέπει να πατάτε εύκολα μικρά κουμπιά, χειριστήρια και καρτέλες όπως σε υπολογιστή.",
+            card4Title: "4. Έλεγχος Ποντικιού & Έξοδος",
+            card4Badge: "Οδηγός Ελέγχου",
+            keyLongOk: "ΠΑΡΑΤΕΤΑΜΕΝΟ OK",
+            keyLongOkDescHtml: "<b>Γρήγορο Μενού:</b> Κρατήστε πατημένο για άμεση πρόσβαση σε Player και Ποντίκι.",
+            keyDpadDescHtml: "<b>Βελάκια:</b> Μετακινούν τον δείκτη του ποντικιού (επιταχύνει όσο κρατάτε).",
+            keyOkDescHtml: "<b>Πλήκτρο OK:</b> Κάνει κλικ στη θέση του δείκτη.",
+            keyBack: "ΠΙΣΩ",
+            keyBackDescHtml: "<b>Πλήκτρο Πίσω:</b> Κλείνει αμέσως το εικονικό ποντίκι και επιστρέφει στον κανονικό έλεγχο.",
+            footUpKey: "▲ Πάνω",
+            footUpDesc: "Μετάβαση στη Γραμμή Διευθύνσεων",
+            footDownKey: "▼ Κάτω",
+            footDownDesc: "Κύλιση Σελίδας Κάτω",
+            footLongOkKey: "Παρατεταμένο OK",
+            footLongOkDesc: "Μενού Player & Ποντικιού",
+            footBackKey: "🔙 Πίσω",
+            footBackDesc: "Κλείσιμο Ποντικιού / Πίσω"
+        },
+        ja: {
+            title: "Güneş TV ウェブブラウザ",
+            heroTitle: "Güneş TV ウェブブラウザ",
+            heroSubtitle: "テレビ視聴向けに最適化されたスマートWeb＆動画再生システム",
+            heroBadge: "⚡ 高速・広告なし",
+            searchTitle: "Web検索またはアドレスを入力",
+            btnFocusSearch: "アドレスバーへ移動",
+            btnToggleMouse: "仮想マウスを開始",
+            searchDescHtml: "画面上部の<b>アドレス＆検索バー</b>から検索やWebサイトへ移動できます。リモコンの<b>上 (▲)</b>キーを押すといつでもアドレスバーへ移動できます。",
+            quickLabel: "クイックアクセス:",
+            chipNews: "📰 最新ニュース",
+            newsQuery: "最新ニュース",
+            chipWeather: "🌦️ 天気予報",
+            weatherQuery: "天気予報",
+            guideSectionTitle: "使い方ガイド",
+            card1Title: "1. 動画ページを開く",
+            card1Badge: "ステップ 1",
+            card1BodyHtml: "上部の検索バーまたはURL入力を使って、見たい<b>映画・ドラマ・動画があるページ</b>へ移動します。",
+            card1Tip: "邪魔な広告やポップアップは Güneş TV シールドによって自動的にブロックされます。",
+            card2Title: "2. OK長押しでメニューを開く",
+            card2Badge: "⭐ クイック操作",
+            card2BodyHtml: "ページ閲覧中や動画再生中にリモコンの<b>OKボタンを長押し</b>します。メニューから<b>🎬 内蔵プレーヤーで動画を開く</b>または<b>🖱️ 仮想マウスを有効にする</b>を選べます。",
+            card2Tip: "Güneş TV プレーヤーで外部字幕、音声切替、滑らかな全画面再生を快適にお楽しみください。",
+            card3Title: "3. 仮想マウスカーソルの使い方",
+            card3Badge: "操作性",
+            card3BodyHtml: "方向キーで操作しづらいサイトでは、<b>OKボタン長押し</b>メニューからマウスを起動するか、上部の<b>マウス</b>ボタンを押してください。",
+            card3Tip: "仮想マウスを使えば、小さなボタンや再生操作、タブもパソコンのマウスのように簡単にクリックできます。",
+            card4Title: "4. マウス操作と終了方法",
+            card4Badge: "操作ガイド",
+            keyLongOk: "OK長押し",
+            keyLongOkDescHtml: "<b>クイックメニュー:</b> 長押しでプレーヤーとマウスのメニューをすぐに開きます。",
+            keyDpadDescHtml: "<b>方向キー:</b> マウスカーソルを移動します（長押しで加速します）。",
+            keyOkDescHtml: "<b>OKキー:</b> カーソル位置をクリックします。",
+            keyBack: "戻る",
+            keyBackDescHtml: "<b>戻るキー:</b> 仮想マウスを即座に閉じて通常のリモコン操作に戻ります。",
+            footUpKey: "▲ 上",
+            footUpDesc: "アドレス・ツールバーへ",
+            footDownKey: "▼ 下",
+            footDownDesc: "ページを下へスクロール",
+            footLongOkKey: "OK長押し",
+            footLongOkDesc: "プレーヤー＆マウスメニュー",
+            footBackKey: "🔙 戻る",
+            footBackDesc: "マウス終了 / 戻る"
+        },
+        ru: {
+            title: "Веб-браузер Güneş TV",
+            heroTitle: "Веб-браузер Güneş TV",
+            heroSubtitle: "Умная система веб-навигации и воспроизведения видео для вашего телевизора",
+            heroBadge: "⚡ Быстро и Без Рекламы",
+            searchTitle: "Поиск в Сети или Ввод Адреса",
+            btnFocusSearch: "К Адресной Строке",
+            btnToggleMouse: "Запустить Виртуальную Мышь",
+            searchDescHtml: "Используйте <b>Адресную и поисковую строку</b> в верхней части экрана для поиска или перехода на сайт. Нажмите <b>ВВЕРХ (▲)</b> на пульте в любое время, чтобы перейти к ней.",
+            quickLabel: "Быстрый Доступ:",
+            chipNews: "📰 Свежие Новости",
+            newsQuery: "последние новости",
+            chipWeather: "🌦️ Прогноз Погоды",
+            weatherQuery: "прогноз погоды",
+            guideSectionTitle: "Как Пользоваться?",
+            card1Title: "1. Откройте Страницу Видео",
+            card1Badge: "Шаг 1",
+            card1BodyHtml: "Используйте строку поиска выше или введите веб-адрес, чтобы открыть страницу с нужным <b>фильмом, сериалом или видео</b>.",
+            card1Tip: "Назойливая реклама и всплывающие окна автоматически блокируются защитой Güneş TV.",
+            card2Title: "2. Удерживайте OK для Меню",
+            card2Badge: "⭐ Быстрые Действия",
+            card2BodyHtml: "На любой странице или видео <b>ДОЛГО УДЕРЖИВАЙТЕ кнопку OK</b> на пульте. Выберите в меню <b>🎬 Открыть Видео во Встроенном Плеере</b> или <b>🖱️ Включить Виртуальную Мышь</b>.",
+            card2Tip: "Смотрите видео в плеере Güneş TV с внешними субтитрами, выбором звука и плавным полным экраном.",
+            card3Title: "3. Виртуальный Курсор Мыши",
+            card3Badge: "Удобство",
+            card3BodyHtml: "На сайтах, где трудно управлять стрелками, <b>УДЕРЖИВАЙТЕ OK</b>, чтобы включить мышь из меню, или нажмите кнопку <b>Мышь</b> вверху.",
+            card3Tip: "Виртуальная мышь позволяет легко нажимать на мелкие кнопки, элементы управления и вкладки как на ПК.",
+            card4Title: "4. Управление Мышью и Выход",
+            card4Badge: "Справка",
+            keyLongOk: "ДОЛГИЙ OK",
+            keyLongOkDescHtml: "<b>Быстрое Меню:</b> Удерживайте для мгновенного доступа к Плееру и Мыши.",
+            keyDpadDescHtml: "<b>Стрелки:</b> Двигают курсор мыши (ускоряются при удержании).",
+            keyOkDescHtml: "<b>Кнопка OK:</b> Нажимает в точке курсора.",
+            keyBack: "НАЗАД",
+            keyBackDescHtml: "<b>Кнопка Назад:</b> Сразу закрывает виртуальную мышь и возвращает обычное управление.",
+            footUpKey: "▲ Вверх",
+            footUpDesc: "К Адресной Строке",
+            footDownKey: "▼ Вниз",
+            footDownDesc: "Прокрутить Вниз",
+            footLongOkKey: "Долгий OK",
+            footLongOkDesc: "Меню Плеера и Мыши",
+            footBackKey: "🔙 Назад",
+            footBackDesc: "Закрыть Мышь / Назад"
+        },
+        az: {
+            title: "Güneş TV Veb Brauzeri",
+            heroTitle: "Güneş TV Veb Brauzeri",
+            heroSubtitle: "Televizorunuz üçün optimallaşdırılmış ağıllı veb və video oynatma sistemi",
+            heroBadge: "⚡ Sürətli & Reklamsız",
+            searchTitle: "Vebdə Axtarın və ya Ünvan Yazın",
+            btnFocusSearch: "Ünvan Sətrinə Keç",
+            btnToggleMouse: "Virtual Siçanı Başlat",
+            searchDescHtml: "Axtarış etmək və ya sayta daxil olmaq üçün ekranın yuxarısındakı <b>Ünvan və Axtarış Sətrindən</b> istifadə edin. Pultunuzun <b>YUXARI (▲)</b> düyməsinə basaraq istənilən vaxt ora keçə bilərsiniz.",
+            quickLabel: "Sürətli Keçid:",
+            chipNews: "📰 Son Xəbərlər",
+            newsQuery: "son xəbərlər",
+            chipWeather: "🌦️ Hava Proqnozu",
+            weatherQuery: "hava proqnozu",
+            guideSectionTitle: "Necə İstifadə Etməli?",
+            card1Title: "1. Videonun Səhifəsinə Keçin",
+            card1Badge: "Addım 1",
+            card1BodyHtml: "Yuxarıdakı axtarış sətrindən istifadə edərək və ya veb ünvan yazaraq izləmək istədiyiniz <b>filmin, serialın və ya videonun səhifəsinə</b> keçin.",
+            card1Tip: "Saytlardakı narahatedici reklamlar və açılan pəncərələr Güneş TV qalxanı tərəfindən avtomatik əngəllənir.",
+            card2Title: "2. Uzun OK ilə Menyunu Açın",
+            card2Badge: "⭐ Sürətli Əməliyyatlar",
+            card2BodyHtml: "İstənilən səhifədə və ya video izləyərkən pultunuzun <b>OK düyməsini UZUN BASIB SAXLAYIN</b>. Menyudan <b>🎬 Videonu Daxili Pleyerdə Aç</b> və ya <b>🖱️ Virtual Siçanı Aç</b> seçimini edə bilərsiniz.",
+            card2Tip: "Güneş TV Pleyeri ilə videoları xarici altyazı, səs seçimi və donmasız tam ekranda rahat izləyin.",
+            card3Title: "3. Virtual Siçan Göstəricisi",
+            card3Badge: "İstifadə Rahatlığı",
+            card3BodyHtml: "Ox düymələri ilə idarəsi çətin saytlarda <b>OK düyməsini UZUN BASARAQ</b> menyudan siçanı başladın və ya yuxarıdakı <b>Siçan</b> düyməsinə klikləyin.",
+            card3Tip: "Virtual siçan kiçik düymələrə, oynatma idarələrinə və tablara kompüter siçanı kimi rahat klikləməyə imkan verir.",
+            card4Title: "4. Siçan İdarəsi & Bağlama",
+            card4Badge: "İdarəetmə Bələdçisi",
+            keyLongOk: "UZUN OK",
+            keyLongOkDescHtml: "<b>Sürətli Menyu:</b> Pleyer və Siçan seçimlərinə dərhal çatmaq üçün basılı saxlayın.",
+            keyDpadDescHtml: "<b>Ox Düymələri:</b> Siçan göstəricisini hərəkət etdirir (basılı saxladıqca sürətlənir).",
+            keyOkDescHtml: "<b>OK Düyməsi:</b> Göstəricinin olduğu yerə klikləyir.",
+            keyBack: "GERİ",
+            keyBackDescHtml: "<b>Geri Düyməsi:</b> Virtual siçanı dərhal bağlayır və normal pult idarəsinə qayıdır.",
+            footUpKey: "▲ Yuxarı",
+            footUpDesc: "Ünvan Sətrinə Keç",
+            footDownKey: "▼ Aşağı",
+            footDownDesc: "Səhifəni Aşağı Sürüşdür",
+            footLongOkKey: "Uzun OK",
+            footLongOkDesc: "Pleyer & Siçan Menyusu",
+            footBackKey: "🔙 Geri",
+            footBackDesc: "Siçanı Bağla / Geri Qayıt"
+        },
+        ka: {
+            title: "Güneş TV ვებ-ბრაუზერი",
+            heroTitle: "Güneş TV ვებ-ბრაუზერი",
+            heroSubtitle: "თქვენი ტელევიზორისთვის ოპტიმიზებული ჭკვიანი ვებ-და ვიდეო სისტემა",
+            heroBadge: "⚡ სწრაფი და რეკლამის გარეშე",
+            searchTitle: "მოძებნეთ ინტერნეტში ან შეიყვანეთ მისამართი",
+            btnFocusSearch: "მისამართის ზოლზე გადასვლა",
+            btnToggleMouse: "ვირტუალური მაუსის ჩართვა",
+            searchDescHtml: "გამოიყენეთ ეკრანის ზედა ნაწილში მდებარე <b>მისამართისა და ძებნის ზოლი</b>. ნებისმიერ დროს დააჭირეთ პულტზე <b>ზემოთ (▲)</b> ღილაკს მასზე გადასასვლელად.",
+            quickLabel: "სწრაფი წვდომა:",
+            chipNews: "📰 უახლესი ამბები",
+            newsQuery: "უახლესი ამბები",
+            chipWeather: "🌦️ ამინდის პროგნოზი",
+            weatherQuery: "ამინდის პროგნოზი",
+            guideSectionTitle: "როგორ გამოვიყენოთ?",
+            card1Title: "1. გახსენით ვიდეოს გვერდი",
+            card1Badge: "ნაბიჯი 1",
+            card1BodyHtml: "ზედა საძიებო ზოლის ან ვებ-მისამართის მეშვეობით გადადით სასურველი <b>ფილმის, სერიალის ან ვიდეოს გვერდზე</b>.",
+            card1Tip: "შემაწუხებელი რეკლამები და ამომხტარი ფანჯრები ავტომატურად იბლოკება Güneş TV-ის დაცვით.",
+            card2Title: "2. მენიუსთვის დააჭირეთ OK-ს დიდხანს",
+            card2Badge: "⭐ სწრაფი მოქმედებები",
+            card2BodyHtml: "ნებისმიერ გვერდზე ან ვიდეოზე <b>დიდხანს გეჭიროთ OK ღილაკი</b>. მენიუდან აირჩიეთ <b>🎬 ვიდეოს გახსნა ჩაშენებულ პლეერში</b> ან <b>🖱️ ვირტუალური მაუსის ჩართვა</b>.",
+            card2Tip: "უყურეთ ვიდეოებს Güneş TV პლეერში გარე სუბტიტრებით, აუდიოს არჩევით და შეუფერხებელი სრული ეკრანით.",
+            card3Title: "3. ვირტუალური მაუსის კურსორი",
+            card3Badge: "მოხერხებულობა",
+            card3BodyHtml: "რთულ საიტებზე ნავიგაციისთვის <b>დიდხანს გეჭიროთ OK</b> სწრაფი მენიუდან მაუსის ჩასართავად, ან დააჭირეთ ზედა <b>მაუსის</b> ღილაკს.",
+            card3Tip: "ვირტუალური მაუსი გაძლევთ საშუალებას ადვილად დააწკაპუნოთ პატარა ღილაკებსა და ჩანართებზე კომპიუტერის მაუსის მსგავსად.",
+            card4Title: "4. მაუსის მართვა და გამორთვა",
+            card4Badge: "მართვის გზამკვლევი",
+            keyLongOk: "გრძელი OK",
+            keyLongOkDescHtml: "<b>სწრაფი მენიუ:</b> დააჭირეთ დიდხანს პლეერისა და მაუსის პარამეტრების გასახსნელად.",
+            keyDpadDescHtml: "<b>ისრები:</b> ამოძრავებს კურსორს (დაჭერისას ჩქარდება).",
+            keyOkDescHtml: "<b>OK ღილაკი:</b> აწკაპუნებს კურსორის ადგილას.",
+            keyBack: "უკან",
+            keyBackDescHtml: "<b>უკან ღილაკი:</b> მყისიერად თიშავს ვირტუალურ მაუსს და უბრუნდება ჩვეულებრივ მართვას.",
+            footUpKey: "▲ ზემოთ",
+            footUpDesc: "მისამართის ზოლზე გადასვლა",
+            footDownKey: "▼ ქვემოთ",
+            footDownDesc: "გვერდის ქვემოთ ჩამოწევა",
+            footLongOkKey: "გრძელი OK",
+            footLongOkDesc: "პლეერის და მაუსის მენიუ",
+            footBackKey: "🔙 უკან",
+            footBackDesc: "მაუსის გამორთვა / უკან"
+        }
+    };
+
+    let currentI18n = I18N.tr;
+
+    function resolveLangCode() {
+        let code = "";
+        try {
+            const hash = window.location.hash || "";
+            const hm = hash.match(/lang=([a-zA-Z-]+)/);
+            if (hm && hm[1]) code = hm[1].toLowerCase().slice(0, 2);
+        } catch (e) {}
+        if (!code) {
+            try {
+                const pm = (window.location.search || "").match(/[?&]lang=([a-zA-Z-]+)/);
+                if (pm && pm[1]) code = pm[1].toLowerCase().slice(0, 2);
+            } catch (e) {}
+        }
+        if (!code) {
+            try {
+                code = (navigator.language || "tr").toLowerCase().slice(0, 2);
+            } catch (e) { code = "tr"; }
+        }
+        return I18N[code] ? code : "tr";
+    }
+
+    function applyI18n() {
+        const lang = resolveLangCode();
+        const t = I18N[lang] || I18N.tr;
+        currentI18n = t;
+        document.documentElement.lang = lang;
+        if (t.title) document.title = t.title;
+        document.querySelectorAll("[data-i18n]").forEach(function(el) {
+            const key = el.getAttribute("data-i18n");
+            if (t[key] !== undefined) el.textContent = t[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function(el) {
+            const key = el.getAttribute("data-i18n-html");
+            if (t[key] !== undefined) el.innerHTML = t[key];
+        });
+    }
+
+    applyI18n();
+    window.addEventListener("hashchange", applyI18n);
+
+    function focusSearch() {
+        try {
+            if (window.GunesTvHome && window.GunesTvHome.focusSearch) {
+                window.GunesTvHome.focusSearch();
+                return;
+            }
+        } catch (e) {}
+        window.location.href = "gunestv://action/focus_search";
+    }
+
+    function toggleMouse() {
+        try {
+            if (window.GunesTvHome && window.GunesTvHome.toggleMouse) {
+                window.GunesTvHome.toggleMouse();
+                return;
+            }
+        } catch (e) {}
+        window.location.href = "gunestv://action/mouse_mode";
+    }
+
+    function openYouTubeHub() {
+        window.location.href = "gunestv://action/open_youtube_hub";
+    }
+
+    function doSearch(query) {
+        if (!query) return;
+        try {
+            if (window.GunesTvHome && window.GunesTvHome.search) {
+                window.GunesTvHome.search(query);
+                return;
+            }
+        } catch (e) {}
+        window.location.href = "gunestv://action/search?q=" + encodeURIComponent(query);
+    }
+
+    // ── GÜNEŞ TV ANA SAYFA SPATIAL NAVIGATION (TURUNCU ODAK MOTORU) ──
+    let tvFocusedElem = null;
+    let hasUserNavigatedHome = false;
+
+    function getHomeFocusables() {
+        return Array.from(document.querySelectorAll('button, a[href], .guide-card, .quick-chip, [tabindex="0"]')).filter(function(el) {
+            return el.offsetWidth > 0 && el.offsetHeight > 0;
+        });
+    }
+
+    function setHomeFocus(el, skipScroll) {
+        if (!el) return;
+        if (tvFocusedElem && tvFocusedElem !== el) {
+            tvFocusedElem.classList.remove('__gunes_focused__');
+        }
+        tvFocusedElem = el;
+        el.classList.add('__gunes_focused__');
+        if (typeof el.focus === 'function') {
+            el.focus({ preventScroll: true });
+        }
+        if (!skipScroll && (window.innerHeight || 0) > 100 && typeof el.scrollIntoView === 'function') {
+            el.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
+        }
+    }
+
+    function navigateHomeSpatial(direction) {
+        const candidates = getHomeFocusables();
+        if (candidates.length === 0) return false;
+        let active = tvFocusedElem || document.activeElement;
+        if (!active || active === document.body || active === document.documentElement || !document.contains(active)) {
+            setHomeFocus(document.getElementById('btnFocusSearch') || candidates[0]);
+            return true;
+        }
+
+        const currRect = active.getBoundingClientRect();
+        const currCx = currRect.left + currRect.width / 2;
+        const currCy = currRect.top + currRect.height / 2;
+
+        let best = null;
+        let bestDist = Infinity;
+
+        for (let i = 0; i < candidates.length; i++) {
+            const cand = candidates[i];
+            if (cand === active || cand.contains(active) || active.contains(cand)) continue;
+            const r = cand.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+
+            let match = false;
+            let pDist = 0;
+            let cDist = 0;
+
+            if (direction === 'DOWN' && cy > currCy + 10) {
+                match = true; pDist = cy - currCy; cDist = Math.abs(cx - currCx);
+            } else if (direction === 'UP' && cy < currCy - 10) {
+                match = true; pDist = currCy - cy; cDist = Math.abs(cx - currCx);
+            } else if (direction === 'RIGHT' && cx > currCx + 10) {
+                match = true; pDist = cx - currCx; cDist = Math.abs(cy - currCy);
+            } else if (direction === 'LEFT' && cx < currCx - 10) {
+                match = true; pDist = currCx - cx; cDist = Math.abs(cy - currCy);
+            }
+
+            if (match) {
+                const dist = pDist * 1.0 + cDist * 2.2;
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    best = cand;
+                }
+            }
+        }
+
+        if (best) {
+            setHomeFocus(best, false);
+            if (direction === 'UP' && (best.id === 'btnFocusSearch' || (window.scrollY > 0 && best.getBoundingClientRect().top < 220))) {
+                window.scrollTo(0, 0);
+            }
+            return true;
+        } else if (direction === 'UP' && (currRect.top < 150 || active === candidates[0])) {
+            try {
+                window.location.href = "gunestv://action/focus_top_bar";
+            } catch (e) {}
+            return true;
+        } else if (direction === 'DOWN') {
+            try {
+                window.location.href = "gunestv://action/focus_bottom_bar";
+            } catch (e) {}
+            return true;
+        }
+        return false;
+    }
+
+    window.addEventListener("keydown", function(e) {
+        const code = e.keyCode || 0;
+        const key = e.key || "";
+        if (key === "ArrowDown" || code === 40) {
+            hasUserNavigatedHome = true;
+            if (navigateHomeSpatial("DOWN")) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        } else if (key === "ArrowUp" || code === 38) {
+            hasUserNavigatedHome = true;
+            if (navigateHomeSpatial("UP")) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        } else if (key === "ArrowLeft" || code === 37) {
+            hasUserNavigatedHome = true;
+            if (navigateHomeSpatial("LEFT")) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        } else if (key === "ArrowRight" || code === 39) {
+            hasUserNavigatedHome = true;
+            if (navigateHomeSpatial("RIGHT")) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        } else if (key === "Enter" || code === 13) {
+            // Uzun OK basışında erken tıklanmayı önlemek için Enter keydown anında tıklama yapma!
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
+
+    window.addEventListener("keyup", function(e) {
+        const key = e.key || "";
+        const code = e.keyCode || 0;
+        if (key === "Enter" || code === 13) {
+            if (tvFocusedElem) {
+                try {
+                    tvFocusedElem.click();
+                    e.preventDefault();
+                    e.stopPropagation();
+                } catch (err) {}
+            }
+        }
+    }, true);
+
+    function resetHomeToTopIfInitial() {
+        if (hasUserNavigatedHome) return;
+        try {
+            window.scrollTo(0, 0);
+            if (document.documentElement) document.documentElement.scrollTop = 0;
+            if (document.body) document.body.scrollTop = 0;
+        } catch (e) {}
+        const first = document.getElementById("btnFocusSearch") || document.querySelector("button");
+        if (first) setHomeFocus(first, true);
+    }
+
+    function initHomeFocus() {
+        resetHomeToTopIfInitial();
+        setTimeout(resetHomeToTopIfInitial, 120);
+    }
+
+    document.addEventListener("visibilitychange", function() {
+        if (!document.hidden) {
+            resetHomeToTopIfInitial();
+            setTimeout(resetHomeToTopIfInitial, 60);
+        }
+    });
+
+    window.addEventListener("resize", function() {
+        if (!hasUserNavigatedHome && (window.innerHeight || 0) > 100) {
+            resetHomeToTopIfInitial();
+        }
+    }, { passive: true });
+
+    window.addEventListener("pageshow", function() {
+        resetHomeToTopIfInitial();
+    });
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initHomeFocus, { once: true });
+    } else {
+        initHomeFocus();
+    }
+</script>
+
+</body>
+</html>

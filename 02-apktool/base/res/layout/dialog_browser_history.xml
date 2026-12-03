@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_zap_banner" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp">
+        <TextView android:textSize="20.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🕒" android:layout_marginEnd="8.0dp" />
+        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/tvHistoryTitle" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/ui_browser_history_title" android:layout_weight="1.0" />
+        <Button android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ff5252" android:id="@id/btnClearHistory" android:background="@drawable/bg_osd_btn_glass" android:focusable="true" android:layout_width="wrap_content" android:layout_height="32.0dp" android:text="@string/ui_browser_history_clear_all" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" android:layout_marginEnd="8.0dp" />
+        <ImageButton android:id="@id/btnCloseHistory" android:background="@drawable/bg_top_icon_btn" android:padding="6.0dp" android:focusable="true" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_close" android:tint="#ffffff" android:contentDescription="@string/common_close" />
+    </LinearLayout>
+    <TextView android:textSize="13.0sp" android:textColor="#8e8ea0" android:gravity="center" android:id="@id/tvEmptyHistory" android:visibility="gone" android:layout_width="match_parent" android:layout_height="120.0dp" android:text="@string/ui_browser_history_empty" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/rvHistory" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxHeight="380.0dp" android:overScrollMode="never" />
+</LinearLayout>

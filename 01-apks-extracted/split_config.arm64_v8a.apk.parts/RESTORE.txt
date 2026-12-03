@@ -1,0 +1,4 @@
+Parça sayısı: 3
+Orijinal boyut: 200947841
+SHA256: a691f9a28a69e3fadffc6855bdb6193252e42788d937286166df4965388d97d6
+Birleştirme: cat part-*.bin > split_config.arm64_v8a.apk

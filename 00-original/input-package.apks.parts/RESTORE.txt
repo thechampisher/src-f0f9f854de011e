@@ -1,0 +1,4 @@
+Parça sayısı: 2
+Orijinal boyut: 146597293
+SHA256: bda04f93e65df257e493d6b1ff20ebdbe262b2088c4a39bfbf2388cc45007840
+Birleştirme: cat part-*.bin > input-package.apks

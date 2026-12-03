@@ -1,0 +1,34 @@
+package com.google.android.gms.internal.ads;
+
+import androidx.media3.common.MimeTypes;
+import java.io.IOException;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@25.0.0 */
+/* JADX INFO: loaded from: classes7.dex */
+public final class zzahm implements zzaff {
+    private final zzagl zza = new zzagl(16973, 2, MimeTypes.IMAGE_BMP);
+
+    @Override // com.google.android.gms.internal.ads.zzaff
+    public final boolean zza(zzafg zzafgVar) throws IOException {
+        return this.zza.zza(zzafgVar);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzaff
+    public final void zzc(zzafi zzafiVar) {
+        this.zza.zzc(zzafiVar);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzaff
+    public final int zzd(zzafg zzafgVar, zzagg zzaggVar) throws IOException {
+        return this.zza.zzd(zzafgVar, zzaggVar);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzaff
+    public final void zze(long j, long j2) {
+        this.zza.zze(j, j2);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzaff
+    public final void zzf() {
+    }
+}

@@ -1,0 +1,83 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: cvgnfo2KRi5H4PXqTBxQZWUBWAY=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: /PuMHfZsmXBBlTr7FbLC9atjXWo=
+
+Name: lib/arm64-v8a/libandroidx.graphics.path.so
+SHA1-Digest: qdPELWZ8G0EiUHhBZOMomwUjY54=
+
+Name: lib/arm64-v8a/libavcodec.so
+SHA1-Digest: DMAj9+0yVoQ3yawe1V8z7e7xa4E=
+
+Name: lib/arm64-v8a/libavutil.so
+SHA1-Digest: vqw/ZHc8wBTZNkogiBaNBhmRUqg=
+
+Name: lib/arm64-v8a/libconscrypt_jni.so
+SHA1-Digest: /cbZ9CTClYh/K5dHWLjl0pyc8Mo=
+
+Name: lib/arm64-v8a/libdatastore_shared_counter.so
+SHA1-Digest: 2QroeYLrBWw5bbYB9vLjZMnYZKg=
+
+Name: lib/arm64-v8a/libfreebl3.so
+SHA1-Digest: noCD1Ns+hHXc4rn97hhcfoQ6S+E=
+
+Name: lib/arm64-v8a/libgkcodecs.so
+SHA1-Digest: 1A0w9mRtUXthwCv1zIp/rrFXVB4=
+
+Name: lib/arm64-v8a/libipcclientcerts.so
+SHA1-Digest: sNZkBebj49a5P2J+2JDO+HCSEFM=
+
+Name: lib/arm64-v8a/libjnidispatch.so
+SHA1-Digest: hLWqNhlcX6VuL1R6zPqHPPOiuiM=
+
+Name: lib/arm64-v8a/liblgpllibs.so
+SHA1-Digest: we4QwBPPG5+jH2FG21TWXTX9ESs=
+
+Name: lib/arm64-v8a/libmedia3ext.so
+SHA1-Digest: WTXtc4WfRd9NtyfYjUuLIyWHuRk=
+
+Name: lib/arm64-v8a/libminidump_analyzer.so
+SHA1-Digest: 1VCRk7hSqyOjx9wPD3z7+0Bhx74=
+
+Name: lib/arm64-v8a/libmozavcodec.so
+SHA1-Digest: EJOW+5MdiqNucaw5Smv36GbV04g=
+
+Name: lib/arm64-v8a/libmozavutil.so
+SHA1-Digest: KFDLBRPxlS1V9/phGPeZ+oW8fRA=
+
+Name: lib/arm64-v8a/libmozglue.so
+SHA1-Digest: cjYzwsK2SdeJaZ1ndG0QUpgVKgo=
+
+Name: lib/arm64-v8a/libnss3.so
+SHA1-Digest: Qr1KjC9OW2DYmmP9IjiDc/4bqCI=
+
+Name: lib/arm64-v8a/libnssckbi.so
+SHA1-Digest: y7sPdTYdsWPhxHaUU57MdPmLGwM=
+
+Name: lib/arm64-v8a/libplugin-container.so
+SHA1-Digest: gQwx84esl8AvJBqW+/MoeRITBh0=
+
+Name: lib/arm64-v8a/libsoftokn3.so
+SHA1-Digest: ty5v5neaG7rL1KsBGQxEpQvG5Wg=
+
+Name: lib/arm64-v8a/libswresample.so
+SHA1-Digest: dhpXWYFzChKFeFPRoH3FoXGPeB4=
+
+Name: lib/arm64-v8a/libswscale.so
+SHA1-Digest: aPabznnOIjPDaYfJnVBNnQuuYAI=
+
+Name: lib/arm64-v8a/libtranslate_jni.so
+SHA1-Digest: A0AhLXmu4umrWOArJiMIIEYc/N0=
+
+Name: lib/arm64-v8a/libvosk.so
+SHA1-Digest: +cNDfktIeLHIqrH0B33odetMz7Y=
+
+Name: lib/arm64-v8a/libxul.so
+SHA1-Digest: A8Rpo4/+hPH2fPUZcXVg1wNWi1c=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

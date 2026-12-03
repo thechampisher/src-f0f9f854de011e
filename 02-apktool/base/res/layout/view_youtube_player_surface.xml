@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView android:layout_gravity="center" android:id="@id/youtube_player_view" android:focusable="false" android:focusableInTouchMode="false" android:layout_width="match_parent" android:layout_height="match_parent" app:enableAutomaticInitialization="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

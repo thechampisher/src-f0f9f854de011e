@@ -1,0 +1,13 @@
+.class public abstract Lcom/google/android/gms/internal/ads/zzhpg;
+.super Lcom/google/android/gms/internal/ads/zzhde;
+.source "com.google.android.gms:play-services-ads@@25.0.0"
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lcom/google/android/gms/internal/ads/zzhde;-><init>()V
+
+    return-void
+.end method

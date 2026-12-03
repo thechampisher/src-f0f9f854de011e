@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/sort_item_root" android:background="@drawable/channel_card_selector" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:focusable="true" android:focusableInTouchMode="true" android:clickable="true" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/iv_drag_handle" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_sort" android:contentDescription="@string/common_unknown" android:alpha="0.7" app:tint="?appTextColor" />
+    <ImageView android:id="@id/iv_section_icon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_tv_custom" android:contentDescription="@null" android:layout_marginStart="14.0dp" app:tint="?appAccentColor" />
+    <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?appTextColor" android:id="@id/tv_section_title" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp" android:layout_marginEnd="8.0dp" />
+    <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/cb_section_enabled" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:buttonTint="?appAccentColor" />
+</LinearLayout>

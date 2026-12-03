@@ -1,0 +1,30 @@
+.class public final Lcom/google/android/gms/internal/ads/zzfhc;
+.super Ljava/lang/Object;
+.source "com.google.android.gms:play-services-ads@@25.0.0"
+
+
+# instance fields
+.field public final zza:Lcom/google/android/gms/internal/ads/zzcai;
+    .annotation runtime Ljavax/annotation/Nullable;
+    .end annotation
+.end field
+
+.field public final zzb:Lcom/google/android/gms/internal/ads/zzfgz;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/internal/ads/zzfgz;Lcom/google/android/gms/internal/ads/zzcai;)V
+    .locals 0
+    .param p2    # Lcom/google/android/gms/internal/ads/zzcai;
+        .annotation runtime Ljavax/annotation/Nullable;
+        .end annotation
+    .end param
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/ads/zzfhc;->zzb:Lcom/google/android/gms/internal/ads/zzfgz;
+
+    iput-object p2, p0, Lcom/google/android/gms/internal/ads/zzfhc;->zza:Lcom/google/android/gms/internal/ads/zzcai;
+
+    return-void
+.end method

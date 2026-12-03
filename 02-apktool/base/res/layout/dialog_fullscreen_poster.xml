@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/root_layout" android:background="#eb000000" android:focusable="false" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.gunes.tv.ZoomableImageView android:layout_gravity="center" android:id="@id/iv_fullscreen_poster" android:focusable="false" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@string/ui_afi" />
+    <ProgressBar android:layout_gravity="center" android:id="@id/loading_indicator" android:visibility="visible" android:layout_width="48.0dp" android:layout_height="48.0dp" android:indeterminateTint="?appAccentColor" />
+    <ImageButton android:layout_gravity="end|top" android:id="@id/btn_close" android:background="@drawable/bg_circle_back_btn" android:focusable="true" android:focusableInTouchMode="false" android:clickable="true" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_white" android:contentDescription="@string/ui_kapat" android:layout_marginEnd="24.0dp" android:elevation="12.0dp" app:tint="@android:color/white" />
+</FrameLayout>

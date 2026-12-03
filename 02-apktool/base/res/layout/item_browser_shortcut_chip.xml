@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView android:textSize="11.0sp" android:textColor="?appTextColor" android:gravity="center" android:id="@id/tv_shortcut_chip" android:background="@drawable/bg_osd_chip_selector" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="32.0dp" android:minHeight="0.0dp" android:text="@string/ui_browser_shortcut_default" android:paddingStart="12.0dp" android:paddingEnd="12.0dp" android:layout_marginEnd="6.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

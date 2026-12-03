@@ -1,0 +1,4 @@
+Parça sayısı: 2
+Orijinal boyut: 148170632
+SHA256: f299e100166457c611b8dbd4fe0ef042184fa083092f7a58a833ef1ebe85b3c4
+Birleştirme: cat part-*.bin > libxul.so

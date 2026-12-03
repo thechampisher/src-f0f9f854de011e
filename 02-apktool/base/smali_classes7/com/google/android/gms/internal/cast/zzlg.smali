@@ -1,0 +1,13 @@
+.class public final Lcom/google/android/gms/internal/cast/zzlg;
+.super Ljava/lang/Object;
+.source "com.google.android.gms:play-services-cast@@22.3.1"
+
+
+# direct methods
+.method public static zza()Lcom/google/android/gms/internal/cast/zzyh;
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/cast/zzlf;->zza:Lcom/google/android/gms/internal/cast/zzyh;
+
+    return-object v0
+.end method

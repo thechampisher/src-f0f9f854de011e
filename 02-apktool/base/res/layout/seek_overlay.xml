@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/seek_overlay_root" android:focusable="false" android:visibility="visible" android:clickable="false" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.002"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:layout_gravity="start" android:orientation="vertical" android:id="@id/seek_rewind_container" android:background="@drawable/bg_seek_rewind" android:visibility="gone" android:layout_width="200.0dp" android:layout_height="match_parent">
+        <ImageView android:id="@id/seek_rewind_icon" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_seek_rewind" android:tint="@android:color/white" android:contentDescription="@string/ui_geri_sar" />
+        <TextView android:textSize="22.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@id/seek_rewind_seconds" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" />
+        <TextView android:textSize="13.0sp" android:textColor="?appTextMutedColor" android:id="@id/seek_rewind_position" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:layout_gravity="end" android:orientation="vertical" android:id="@id/seek_forward_container" android:background="@drawable/bg_seek_forward" android:visibility="gone" android:layout_width="200.0dp" android:layout_height="match_parent">
+        <ImageView android:id="@id/seek_forward_icon" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_seek_forward" android:tint="@android:color/white" android:contentDescription="@string/ui_leri_sar" />
+        <TextView android:textSize="22.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@id/seek_forward_seconds" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" />
+        <TextView android:textSize="13.0sp" android:textColor="?appTextMutedColor" android:id="@id/seek_forward_position" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:layout_gravity="center|top" android:orientation="horizontal" android:id="@id/seek_total_info" android:background="@drawable/bg_seek_pill" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36.0dp" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+        <ImageView android:id="@id/seek_total_icon" android:layout_width="18.0dp" android:layout_height="18.0dp" android:tint="@android:color/white" android:layout_marginEnd="8.0dp" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@id/seek_total_text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="start|bottom" android:orientation="vertical" android:id="@id/seek_thumbnail_container" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="64.0dp" android:elevation="12.0dp">
+        <FrameLayout android:id="@id/seek_thumbnail_frame_box" android:background="@drawable/bg_thumbnail_preview" android:padding="2.0dp" android:layout_width="208.0dp" android:layout_height="117.0dp" android:clipToOutline="true">
+            <ImageView android:id="@id/seek_thumbnail_poster_bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:alpha="0.32" />
+            <TextureView android:id="@id/seek_thumbnail_texture" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="1.0" />
+            <ImageView android:id="@id/seek_thumbnail_image" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+            <ProgressBar android:layout_gravity="center" android:id="@id/seek_thumbnail_loading" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:indeterminateTint="#ccffffff" style="?android:progressBarStyleSmall" />
+        </FrameLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/seek_thumbnail_pill" android:background="@drawable/bg_seek_pill" android:paddingTop="4.0dp" android:paddingBottom="4.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:paddingStart="12.0dp" android:paddingEnd="12.0dp">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@id/seek_thumbnail_time" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffff5252" android:id="@id/seek_thumbnail_delta" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:id="@id/seek_timeline_container" android:background="@drawable/bg_seek_pill" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="22.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp" android:layout_marginStart="32.0dp" android:layout_marginEnd="32.0dp" android:elevation="10.0dp">
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@id/seek_timeline_current_time" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <FrameLayout android:id="@id/seek_timeline_track_container" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="18.0dp" android:layout_weight="1.0" android:layout_marginStart="12.0dp" android:layout_marginEnd="12.0dp">
+            <View android:layout_gravity="center_vertical" android:background="#4dffffff" android:layout_width="match_parent" android:layout_height="4.0dp" />
+            <View android:layout_gravity="start|center" android:id="@id/seek_timeline_played_bar" android:background="#80ffffff" android:layout_width="0.0dp" android:layout_height="4.0dp" />
+            <View android:layout_gravity="start|center" android:id="@id/seek_timeline_target_bar" android:background="#ffe50914" android:layout_width="0.0dp" android:layout_height="4.0dp" />
+            <View android:layout_gravity="start|center" android:id="@id/seek_timeline_thumb" android:background="@drawable/bg_seek_pill" android:layout_width="12.0dp" android:layout_height="12.0dp" />
+        </FrameLayout>
+        <TextView android:textSize="12.0sp" android:textColor="#b3ffffff" android:id="@id/seek_timeline_duration_time" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+</FrameLayout>

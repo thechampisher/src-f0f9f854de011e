@@ -1,0 +1,40 @@
+.class public final synthetic Lcom/gunes/tv/RadioFragment$$ExternalSyntheticLambda6;
+.super Ljava/lang/Object;
+.source "D8$$SyntheticClass"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# instance fields
+.field public final synthetic f$0:Lcom/gunes/tv/RadioFragment;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/gunes/tv/RadioFragment;)V
+    .locals 0
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/gunes/tv/RadioFragment$$ExternalSyntheticLambda6;->f$0:Lcom/gunes/tv/RadioFragment;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    .line 0
+    iget-object v0, p0, Lcom/gunes/tv/RadioFragment$$ExternalSyntheticLambda6;->f$0:Lcom/gunes/tv/RadioFragment;
+
+    check-cast p1, Lcom/gunes/tv/Service;
+
+    invoke-static {v0, p1}, Lcom/gunes/tv/RadioFragment;->$r8$lambda$ANPa8GWn6yd8b3tihvEdIA5Zx60(Lcom/gunes/tv/RadioFragment;Lcom/gunes/tv/Service;)Lkotlin/Unit;
+
+    move-result-object p1
+
+    return-object p1
+.end method

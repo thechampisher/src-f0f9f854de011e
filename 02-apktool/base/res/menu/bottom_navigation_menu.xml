@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/home" android:id="@id/nav_home" android:title="@string/ui_ana_sayfa" />
+    <item android:icon="@drawable/tv" android:id="@id/nav_live_tv" android:title="@string/ui_canl_tv" />
+    <item android:icon="@drawable/movies" android:id="@id/nav_movies_series" android:title="@string/ui_dizi_film" />
+    <item android:icon="@drawable/radio" android:id="@id/nav_radio" android:title="@string/ui_radyo" />
+    <item android:icon="@drawable/ic_nav_web" android:id="@id/nav_web" android:title="@string/ui_web" />
+</menu>

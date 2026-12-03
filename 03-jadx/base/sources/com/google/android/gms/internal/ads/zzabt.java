@@ -1,0 +1,25 @@
+package com.google.android.gms.internal.ads;
+
+import java.util.concurrent.Executor;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@25.0.0 */
+/* JADX INFO: loaded from: classes7.dex */
+final class zzabt implements zzabu {
+    final /* synthetic */ Executor zza;
+    final /* synthetic */ zzds zzb;
+
+    zzabt(Executor executor, zzds zzdsVar) {
+        this.zza = executor;
+        this.zzb = zzdsVar;
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.zza.execute(runnable);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzabu
+    public final void zza() {
+        this.zzb.zza(this.zza);
+    }
+}

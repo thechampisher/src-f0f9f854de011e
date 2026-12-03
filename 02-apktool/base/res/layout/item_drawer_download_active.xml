@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/channel_card_selector" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="76.0dp" android:paddingStart="8.0dp" android:paddingEnd="6.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:background="@drawable/bg_osd_btn_accent_soft" android:layout_width="46.0dp" android:layout_height="56.0dp">
+        <ImageView android:layout_gravity="center" android:id="@id/iv_drawer_active_icon" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_file_download" app:tint="?appAccentColor" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="10.0dp" android:layout_marginEnd="6.0dp">
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?appTextColor" android:ellipsize="end" android:id="@id/tv_drawer_active_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="?appAccentColor" android:ellipsize="end" android:id="@id/tv_drawer_active_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:maxLines="1" />
+        <ProgressBar android:id="@id/pb_drawer_active_progress" android:layout_width="match_parent" android:layout_height="4.0dp" android:layout_marginTop="6.0dp" android:max="100" android:progress="0" android:progressTint="?appAccentColor" style="@android:style/Widget.ProgressBar.Horizontal" />
+    </LinearLayout>
+    <ImageButton android:id="@id/btn_drawer_active_cancel" android:background="?selectableItemBackgroundBorderless" android:padding="6.0dp" android:focusable="false" android:clickable="true" android:layout_width="34.0dp" android:layout_height="34.0dp" android:src="@drawable/ic_close" android:scaleType="fitCenter" android:contentDescription="İndirmeyi İptal Et" app:tint="?appTextMutedColor" />
+</LinearLayout>

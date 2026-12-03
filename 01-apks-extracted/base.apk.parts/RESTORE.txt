@@ -1,0 +1,4 @@
+Parça sayısı: 2
+Orijinal boyut: 100055330
+SHA256: 6af4a296b3dac939fc48637ff4619b853e6a7688817af226509cc83b42f88d16
+Birleştirme: cat part-*.bin > base.apk

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/channel_card_selector" android:paddingTop="4.0dp" android:paddingBottom="4.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="84.0dp" android:paddingStart="8.0dp" android:paddingEnd="12.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.cardview.widget.CardView android:layout_width="50.0dp" android:layout_height="72.0dp" app:cardCornerRadius="10.0dp" app:cardElevation="0.0dp"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+        <ImageView android:id="@id/iv_drawer_watchlist_poster" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="@string/ui_film_afi_i" />
+    </androidx.cardview.widget.CardView>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="10.0dp">
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?appTextColor" android:ellipsize="end" android:id="@id/tv_drawer_watchlist_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" />
+        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?appTextColor" android:id="@id/tv_drawer_watchlist_type" android:background="@drawable/badge_year_bg" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:paddingStart="6.0dp" android:paddingEnd="6.0dp" />
+    </LinearLayout>
+</LinearLayout>

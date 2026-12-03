@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/sort_item_root" android:background="@android:drawable/list_selector_background" android:padding="12.0dp" android:focusable="true" android:focusableInTouchMode="true" android:clickable="true" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/iv_drag_handle" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_sort" android:alpha="0.8" app:tint="?textColor" />
+    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="?textColor" android:id="@id/tv_category_name" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/ui_kategori_ad" android:layout_weight="1.0" android:layout_marginStart="16.0dp" />
+</LinearLayout>

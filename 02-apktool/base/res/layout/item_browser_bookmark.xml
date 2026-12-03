@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:focusable="false" android:clickable="false" android:descendantFocusability="afterDescendants" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/layoutBookmarkItemContent" android:background="@drawable/bg_osd_chip_selector" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:focusable="true" android:focusableInTouchMode="false" android:nextFocusRight="@id/btnDeleteBookmark" android:clickable="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="14.0dp" android:paddingEnd="12.0dp">
+        <ImageView android:id="@id/ivBookmarkGlobe" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_nav_web" android:tint="#00e5ff" android:contentDescription="@string/ui_web" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ffffff" android:ellipsize="end" android:id="@id/tvBookmarkTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+            <TextView android:textSize="11.0sp" android:textColor="#8e8ea0" android:ellipsize="end" android:id="@id/tvBookmarkUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageButton android:id="@id/btnDeleteBookmark" android:background="@drawable/bg_top_icon_btn" android:padding="7.0dp" android:focusable="true" android:nextFocusLeft="@id/layoutBookmarkItemContent" android:layout_width="38.0dp" android:layout_height="38.0dp" android:src="@drawable/ic_delete_outline" android:contentDescription="@string/ui_browser_delete" android:layout_marginStart="6.0dp" />
+</LinearLayout>

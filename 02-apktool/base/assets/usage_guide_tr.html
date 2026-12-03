@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Güneş TV Kullanım Kılavuzu</title>
+    <meta name="description" content="Güneş TV kullanım kılavuzu: güvenli DNS, liste ekleme, favoriler, kategoriler, alt yazı ve buffer ayarları." />
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #101214;
+            --surface: #181c1f;
+            --surface-2: #20262a;
+            --text: #f3f5f7;
+            --muted: #b5bec8;
+            --line: #30363b;
+            --accent: #43d3ae;
+            --accent-2: #f6b73c;
+            --link: #8bd3ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--link);
+        }
+
+        .wrap {
+            width: min(1060px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 24px 0 48px;
+        }
+
+        .intro,
+        .toc,
+        .guide-section {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+        }
+
+        .intro {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 18px;
+            align-items: center;
+            padding: 22px;
+        }
+
+        .logo {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+        }
+
+        .eyebrow {
+            margin: 0 0 4px;
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2 {
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin: 0 0 12px;
+        }
+
+        p:last-child,
+        ol:last-child,
+        ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .lead {
+            max-width: 760px;
+            margin: 8px 0 0;
+            color: var(--muted);
+        }
+
+        .toc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px;
+            margin: 16px 0;
+            padding: 12px;
+        }
+
+        .toc a {
+            display: block;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .toc a:focus,
+        .toc a:hover {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .guide-section {
+            margin-bottom: 14px;
+            padding: 20px;
+        }
+
+        .section-title {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .number {
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #0b1210;
+            font-weight: 800;
+        }
+
+        .note,
+        .video {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+        }
+
+        .note strong,
+        .video strong {
+            color: var(--accent-2);
+        }
+
+        ol,
+        ul {
+            margin: 0 0 12px;
+            padding-left: 22px;
+        }
+
+        li {
+            margin: 6px 0;
+        }
+
+        code {
+            padding: 2px 6px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: #0c0f11;
+            color: var(--text);
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.95em;
+        }
+
+        .footer {
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-align: center;
+            padding: 10px 0 0;
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                width: min(100% - 20px, 1060px);
+                padding-top: 10px;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+
+            .logo {
+                width: 64px;
+                height: 64px;
+            }
+
+            h1 {
+                font-size: 1.65rem;
+            }
+
+            .guide-section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="wrap">
+    <header class="intro">
+        <img class="logo" src="assets/gunes-tv-icon.png" alt="Güneş TV" />
+        <div>
+            <p class="eyebrow">Güneş TV Yardım Merkezi</p>
+            <h1>Kullanım Kılavuzu</h1>
+            <p class="lead">Güvenli DNS, liste ekleme, favoriler, kategori düzenleme, alt yazı ve player ayarları için temel kullanım senaryoları.</p>
+        </div>
+    </header>
+
+    <nav class="toc" aria-label="Kılavuz başlıkları">
+        <a href="#guvenli-dns">Güvenli DNS</a>
+        <a href="#liste-ekleme">Liste Ekleme</a>
+        <a href="#kendi-listeleriniz">Kendi Listeleriniz</a>
+        <a href="#kanal-siralama">Kanal Sıralama ve Favoriler</a>
+        <a href="#kategori-duzenleme">Kategori Gizleme ve Sıralama</a>
+        <a href="#son-izlenenler">Son İzlenenlerden Kaldırma</a>
+        <a href="#altyazi">Alt Yazı Ayarları</a>
+        <a href="#buffer">Buffer Ayarları</a>
+        <a href="#sol-pencere">Favori ve Sonra İzle</a>
+    </nav>
+
+    <section class="guide-section" id="guvenli-dns">
+        <div class="section-title">
+            <span class="number">1</span>
+            <h2>Güvenli DNS Nedir? Nasıl Aktif Edilir?</h2>
+        </div>
+        <p>Güvenli DNS, bize ait olan <strong>Güneş DNS Koruma ve Değiştirme</strong> uygulamasının Güneş TV aracılığıyla uzaktan kullanılması ve cihazın DNS ayarının Güneş TV içinden açılıp kapatılabilmesidir.</p>
+        <p>Amaç, DNS manipülasyonlarını engellemek ve izleyeceğiniz yayınlarda İSS kaynaklı erişim engeli varsa bağlantıyı daha güvenli ve özgür hale getirmektir.</p>
+        <ol>
+            <li>Google Play Store üzerinden Güneş DNS Koruma ve Değiştirme uygulamasını cihaza kurun.</li>
+            <li>Kurulumdan sonra Güneş TV uygulamasını açın.</li>
+            <li>Ayarlar ekranındaki <strong>Güvenli DNS</strong> anahtarını açıp kapatarak DNS korumasını yönetin.</li>
+            <li>DNS değişikliğinizi görmek için <strong>DNS Test</strong> butonuna dokunup BrowserLeaks sonucunu kontrol edin.</li>
+        </ol>
+        <div class="note"><strong>Not:</strong> İki uygulama yüklü olur, ancak günlük kullanımda Güneş TV içinden iki uygulamayı birlikte yönetmiş olursunuz.</div>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <section class="guide-section" id="liste-ekleme">
+        <div class="section-title">
+            <span class="number">2</span>
+            <h2>Liste Ekleme</h2>
+        </div>
+        <p>M3U, Xtream, MAC ve JSON listelerinizi ekleyebilirsiniz. Canlı TV bölümüne ekleme yaptığınızda sadece canlı TV kanalları gelir. Dizi & Film kısmına ekleme yaptığınızda sadece film ve dizi içerikleri listelenir.</p>
+        <p>Listelerinizin çalışması için header başlıkları gerekiyorsa, örneğin <code>referer</code> veya <code>user_agent</code> gibi değerleri liste eklerken belirtebilirsiniz. İsterseniz bu başlıkları listenin içine de ekleyebilirsiniz.</p>
+        <ul>
+            <li>M3U dosyasında tüm kanallara uygulanacak header bilgileri dosyanın başında yer alabilir.</li>
+            <li>Sadece belirli kanallara uygulanacak header bilgileri ilgili kanal satırlarına eklenebilir.</li>
+            <li>Uygulama bu alanları okuyup doğru isteklere otomatik olarak ekler.</li>
+        </ul>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <section class="guide-section" id="kendi-listeleriniz">
+        <div class="section-title">
+            <span class="number">3</span>
+            <h2>Kendi Listelerinizi Oluşturmanız</h2>
+        </div>
+        <p>Uygulamaya yüklediğiniz farklı listelerden kendinize özel karışık bir liste hazırlayabilirsiniz. Örneğin A listesindeki X kanalı, B listesindeki Y kanalı ve C listesindeki Z kanalı seviyorsanız bu kanalları kendi listenize ekleyebilirsiniz.</p>
+        <p>Kendi listenize aldığınız kanallarda isim ve kategori değişikliği yapabilirsiniz. Kanalı aldığınız ana liste güncellendiğinde, kendi listenize eklediğiniz kanal bilgileri de otomatik olarak güncellenir.</p>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <section class="guide-section" id="kanal-siralama">
+        <div class="section-title">
+            <span class="number">4</span>
+            <h2>Kanalların Yeniden Sıralanması ve Favoriye Eklenmesi</h2>
+        </div>
+        <p>Kanalları dilediğiniz sıraya alabilir, sık izlediğiniz kanalları favoriye ekleyebilirsiniz. Favori bölümünün sırasını da kendinize göre yeniden düzenleyebilirsiniz.</p>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <section class="guide-section" id="kategori-duzenleme">
+        <div class="section-title">
+            <span class="number">5</span>
+            <h2>Kategorilerin Gizlenmesi ve Yeniden Sıralanması</h2>
+        </div>
+        <p>İstenmeyen kategorileri gizleyebilirsiniz. Gizli kategorilerin tekrar açılması için oluşturduğunuz şifreyi kullanmanız gerekir.</p>
+        <p>Kategorileri yeniden sıralayabilirsiniz. Sık kullandığınız bir kategori listenin çok altında kalıyorsa, bu kategoriyi listenin istediğiniz bölümüne taşıyabilirsiniz.</p>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <section class="guide-section" id="son-izlenenler">
+        <div class="section-title">
+            <span class="number">6</span>
+            <h2>Ana Sayfadaki Son İzlenenlerden Kaldırma</h2>
+        </div>
+        <p>Son izlediğiniz TV, radyo, film ve dizi içerikleri ana sayfada gösterilir. Buradan bir içeriği kaldırmak için içeriğe uzun basılı tutun. TV'de aynı işlem için içerik seçiliyken OK tuşuna uzun basabilirsiniz.</p>
+        <p>Açılan seçenek ekranından tek içeriği kaldırabilir veya tüm son izlenenleri temizleyebilirsiniz.</p>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <section class="guide-section" id="altyazi">
+        <div class="section-title">
+            <span class="number">7</span>
+            <h2>Alt Yazı Ayarları</h2>
+        </div>
+        <p>Film veya diziyi açtığınızda player üzerinde yer alan alt yazı butonu ile içerikle birlikte gelen alt yazıları görüntüleyebilir ve seçim yapabilirsiniz.</p>
+        <p>Eğer alt yazı bulunmuyorsa, <strong>internetten bul</strong> özelliği ile OpenSubtitles üzerinden alt yazı otomatik olarak bulunup eklenebilir.</p>
+        <p>Alt yazı ayarlarından alt yazının video üzerindeki yeri, boyutu, yazı rengi ve arka plan rengi değiştirilebilir. Ses ile alt yazı arasında senkron hatası varsa, senkron ayarı da bu bölümden yapılabilir.</p>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <section class="guide-section" id="buffer">
+        <div class="section-title">
+            <span class="number">8</span>
+            <h2>Buffer Ayarları</h2>
+        </div>
+        <p>Özellikle canlı yayınların donmadan ve daha stabil izlenebilmesi için player ayarları içinde kullanıcıya özel buffer seçenekleri bulunur.</p>
+        <p>Bu bölümden minimum buffer, maksimum buffer, oynatma tamponu ve canlı ofset gibi ayarları ihtiyacınıza göre düzenleyebilirsiniz.</p>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <section class="guide-section" id="sol-pencere">
+        <div class="section-title">
+            <span class="number">9</span>
+            <h2>Favori ve Sonra İzle Bölümü</h2>
+        </div>
+        <p>Uygulamada gizli bir sol pencere bulunur. Telefon ve tabletlerde ekranın sol kısmından parmağınızla çekerek, TV'de ise geri tuşuna uzun basarak veya menü tuşunu kullanarak bu pencereyi açabilirsiniz.</p>
+        <p>Daha önce favoriye aldığınız kanallara veya sonra izlemek için işaretlediğiniz film ve dizilere bu bölümden ulaşabilirsiniz. Uygulamada nerede olursanız olun bu pencereyi çağırabilirsiniz: TV kanalı izlerken, ana menüde dolaşırken veya ayarlarda bulunurken fark etmez.</p>
+        <p>Bu bölümde favori sıralamasını yeniden yapabilir veya içerikleri listeden kaldırabilirsiniz.</p>
+        <div class="video"><strong>Video linki:</strong> Eklenecek.</div>
+    </section>
+
+    <p class="footer">Güneş TV Kullanım Kılavuzu</p>
+</main>
+</body>
+</html>

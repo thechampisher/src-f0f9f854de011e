@@ -1,0 +1,32 @@
+package com.google.android.gms.internal.ads;
+
+import java.util.concurrent.ScheduledExecutorService;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@25.0.0 */
+/* JADX INFO: loaded from: classes7.dex */
+public final class zzfcl implements zzilu {
+    private final zzimd zza;
+    private final zzimd zzb;
+    private final zzimd zzc;
+    private final zzimd zzd;
+    private final zzimd zze;
+    private final zzimd zzf;
+
+    private zzfcl(zzimd zzimdVar, zzimd zzimdVar2, zzimd zzimdVar3, zzimd zzimdVar4, zzimd zzimdVar5, zzimd zzimdVar6, zzimd zzimdVar7) {
+        this.zza = zzimdVar;
+        this.zzb = zzimdVar2;
+        this.zzc = zzimdVar4;
+        this.zzd = zzimdVar5;
+        this.zze = zzimdVar6;
+        this.zzf = zzimdVar7;
+    }
+
+    public static zzfcl zza(zzimd zzimdVar, zzimd zzimdVar2, zzimd zzimdVar3, zzimd zzimdVar4, zzimd zzimdVar5, zzimd zzimdVar6, zzimd zzimdVar7) {
+        return new zzfcl(zzimdVar, zzimdVar2, zzimdVar3, zzimdVar4, zzimdVar5, zzimdVar6, zzimdVar7);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzimj, com.google.android.gms.internal.ads.zzimi
+    public final /* bridge */ /* synthetic */ Object zzb() {
+        return new zzfcj(((zzcmr) this.zza).zzb(), ((zzcmx) this.zzb).zza(), zzfnf.zzc(), (ScheduledExecutorService) this.zzc.zzb(), ((zzekw) this.zzd).zzb(), ((zzdbn) this.zze).zza(), ((zzcnn) this.zzf).zza());
+    }
+}

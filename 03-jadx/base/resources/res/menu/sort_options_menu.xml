@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_sort_az"
+        android:title="@string/ui_a_z_s_rala"/>
+    <item
+        android:id="@+id/action_sort_za"
+        android:title="@string/ui_z_a_s_rala"/>
+    <item
+        android:id="@+id/action_sort_newest"
+        android:title="@string/ui_son_eklenenler"/>
+    <item
+        android:id="@+id/action_sort_oldest"
+        android:title="@string/ui_lk_eklenenler"/>
+    <item
+        android:id="@+id/action_sort_date_asc"
+        android:title="@string/ui_tarihe_g_re_nce"/>
+    <item
+        android:id="@+id/action_sort_date_desc"
+        android:title="@string/ui_tarihe_g_re_sonra"/>
+</menu>

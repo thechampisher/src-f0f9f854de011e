@@ -1,0 +1,36 @@
+.class public final synthetic Lcom/gunes/tv/GunesAudioStudioOverlay$$ExternalSyntheticLambda13;
+.super Ljava/lang/Object;
+.source "D8$$SyntheticClass"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic f$0:Lcom/gunes/tv/GunesAudioStudioOverlay;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/gunes/tv/GunesAudioStudioOverlay;)V
+    .locals 0
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/gunes/tv/GunesAudioStudioOverlay$$ExternalSyntheticLambda13;->f$0:Lcom/gunes/tv/GunesAudioStudioOverlay;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    .line 0
+    iget-object v0, p0, Lcom/gunes/tv/GunesAudioStudioOverlay$$ExternalSyntheticLambda13;->f$0:Lcom/gunes/tv/GunesAudioStudioOverlay;
+
+    invoke-static {v0}, Lcom/gunes/tv/GunesAudioStudioOverlay;->$r8$lambda$495heaz1vZWQm2ahDvOOXtDrWZE(Lcom/gunes/tv/GunesAudioStudioOverlay;)V
+
+    return-void
+.end method
